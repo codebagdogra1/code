@@ -12,8 +12,8 @@ const DESCRIPTION =
   "CODE has one computer training centre, in Bagdogra. These pages are for students travelling from Upper Bagdogra, Station More, Bihar More, Bhujiapani, Putimari, Gossaipur, Buribalason, Kestopur, Shibmandir, Medical, Matigara, Siliguri and Naxalbari: distance, the road in, who joins from there and which batch time fits.";
 
 export const metadata: Metadata = {
-  title: "Computer Courses Near You — Bagdogra, Siliguri & Around",
-  description: DESCRIPTION,
+  title: "Computer Courses Near Bagdogra & Siliguri",
+  description: "Travelling to CODE in Bagdogra from Shibmandir, Matigara, Naxalbari, Siliguri or nearby? Distance, the road in and the batch time that fits your area.",
   alternates: { canonical: "/areas" },
   openGraph: { ...OG_IMAGE, url: "/areas", title: "Computer courses near you | CODE Bagdogra", description: DESCRIPTION },
 };

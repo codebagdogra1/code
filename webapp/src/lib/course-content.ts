@@ -5,6 +5,9 @@
 // renders with a generic description, so adding a course in /admin never breaks
 // the site. Edit freely.
 
+import { COURSE_DEPTH, type CourseDepth } from "./course-depth";
+import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from "./site";
+
 export type CourseLevel = "Beginner" | "Intermediate" | "Advanced" | "Specialist";
 
 export type CourseContent = {
@@ -32,6 +35,8 @@ export type CourseContent = {
   summaryBn?: string;
   /** Short summary in Hindi, shown on the course page with lang="hi". No durations — those come from the database. */
   summaryHi?: string;
+  /** Fit advice, module practice and search description, from course-depth.ts. */
+  depth?: CourseDepth;
 };
 
 export type FaqItem = { q: string; a: string };
@@ -69,7 +74,7 @@ export const COURSE_CONTENT: Record<string, CourseContent> = {
     summary:
       "A structured six-month diploma covering office automation, accounting basics, internet tools and an introduction to programming — the standard qualification for office and data-entry roles.",
     whoFor:
-      "Students after Class 10/12, graduates applying for office or clerical jobs, and anyone who has finished CCA and wants a recognised diploma.",
+      "Students after Class 10/12, graduates applying for office or clerical jobs, and anyone who has finished CCA and wants a full diploma.",
     modules: [
       "Advanced MS Office (Word, Excel, PowerPoint, Access basics)",
       "Computerised accounting fundamentals",
@@ -262,7 +267,11 @@ export function slugify(name: string): string {
 
 export function contentFor(name: string): CourseContent {
   const base = COURSE_CONTENT[name];
-  if (base) return { ...base, ...COURSE_ANSWERS[name] };
+  if (base) {
+    const depth = COURSE_DEPTH[name];
+    const merged = { ...base, ...COURSE_ANSWERS[name], depth };
+    return depth ? { ...merged, faq: [...(merged.faq ?? []), ...depth.moreFaq] } : merged;
+  }
   return (
     {
       slug: slugify(name),
@@ -281,7 +290,7 @@ export function contentFor(name: string): CourseContent {
 export const FAQ = [
   {
     q: "Which computer course is best for beginners?",
-    a: "Start with CCA (Certificate in Computer Application). It covers computer basics, typing, MS Office and internet skills in three months. If you want a recognised diploma, DCA is the next step.",
+    a: "Start with CCA (Certificate in Computer Application). It covers computer basics, typing, MS Office and internet skills in three months. If you want a diploma for office work, DCA is the next step.",
   },
   {
     q: "What is the difference between DCA and ADCA?",
@@ -319,6 +328,14 @@ export const FAQ = [
     q: "Can I see the centre before joining?",
     a: "Yes. Walk in during opening hours or message on WhatsApp to book a time. You can see the computer lab, meet the trainer and ask about the course before deciding.",
   },
+  {
+    q: "Which is the best computer centre in Bagdogra?",
+    a: `The best one is the one where you practise at a computer, get your doubts answered and can attend every week, so visit before you decide. CODE is rated ${GOOGLE_RATING} out of 5 from ${GOOGLE_REVIEW_COUNT} public Google reviews, teaches in small batches, and lets you see the lab and meet the trainer before paying.`,
+  },
+  {
+    q: "Does CODE teach Tally, Python, Excel or graphic design?",
+    a: "Yes, as part of a larger course. Excel is in CCA and DCA, accounting basics that carry over to Tally are in DCA and ADCA, C or Python is in ADCA, and design is covered in ADCA, Digital Marketing and Web Design. There are no separate single-subject courses for these at present.",
+  },
 ] as const;
 
 // Answer-first copy for each course: a quotable definition, a search title and
@@ -328,7 +345,7 @@ export const FAQ = [
 export const COURSE_ANSWERS: Record<string, Partial<CourseContent>> = {
   CCA: {
     shortName: "CCA",
-    seoTitle: "CCA Course in Bagdogra — Certificate in Computer Application",
+    seoTitle: "CCA Basic Computer Course in Bagdogra, Siliguri",
     definition:
       "CCA (Certificate in Computer Application) is a three-month beginner course in computer fundamentals, typing, MS Word, Excel, PowerPoint and safe internet use. At CODE in Bagdogra it is taught hands-on at a computer in a small batch, with a monthly fee plan and a certificate on completion.",
     faq: [
@@ -356,7 +373,7 @@ export const COURSE_ANSWERS: Record<string, Partial<CourseContent>> = {
   },
   DCA: {
     shortName: "DCA",
-    seoTitle: "DCA Course in Bagdogra — Diploma in Computer Application",
+    seoTitle: "DCA Course in Bagdogra, Siliguri: Syllabus & Duration",
     definition:
       "DCA (Diploma in Computer Application) is a six-month diploma covering office automation, computerised accounting basics, internet and cloud tools, and an introduction to programming. It is the standard qualification asked for in office, clerical and data-entry roles, and CODE teaches it in Bagdogra with a monthly fee plan.",
     faq: [
@@ -388,7 +405,7 @@ export const COURSE_ANSWERS: Record<string, Partial<CourseContent>> = {
   },
   ADCA: {
     shortName: "ADCA",
-    seoTitle: "ADCA Course in Bagdogra — Advanced Diploma in Computer Application",
+    seoTitle: "ADCA Course in Bagdogra, Siliguri: Syllabus & Duration",
     definition:
       "ADCA (Advanced Diploma in Computer Application) is CODE's most complete twelve-month programme: office automation and accounting, programming fundamentals in C or Python, databases and SQL basics, HTML and CSS, graphics and multimedia basics, and operating-system, networking and hardware fundamentals, finishing with a project and viva.",
     faq: [
@@ -416,7 +433,7 @@ export const COURSE_ANSWERS: Record<string, Partial<CourseContent>> = {
   },
   "Web Design Basic": {
     shortName: "Web Design Basic",
-    seoTitle: "Web Design Course in Bagdogra — HTML, CSS & JavaScript Basics",
+    seoTitle: "Web Design Course in Bagdogra, Siliguri: HTML & CSS",
     definition:
       "Web Design — Basic is a beginner course at CODE, Bagdogra, where you hand-code responsive web pages with HTML, CSS and a little JavaScript, learn how hosting and domains work, and publish your own portfolio site by the end.",
     faq: [
@@ -444,7 +461,7 @@ export const COURSE_ANSWERS: Record<string, Partial<CourseContent>> = {
   },
   "Web Design Advanced": {
     shortName: "Web Design Advanced",
-    seoTitle: "Advanced Web Design Course in Bagdogra — JavaScript, Frameworks & WordPress",
+    seoTitle: "Advanced Web Design Course in Bagdogra, Siliguri",
     prerequisites: "Web Design — Basic, or working knowledge of HTML and CSS",
     definition:
       "Web Design — Advanced takes learners who know HTML and CSS to client-ready work: modern JavaScript and the DOM, a component-based front-end framework, WordPress themes, plugins and forms, UI/UX basics, performance, SEO and accessibility, and a real client project from brief to launch.",
@@ -473,7 +490,7 @@ export const COURSE_ANSWERS: Record<string, Partial<CourseContent>> = {
   },
   "Ecommerce Expert (Industry Level)": {
     shortName: "Ecommerce Expert (Industry Level)",
-    seoTitle: "Ecommerce Course in Bagdogra — Shopify, Amazon, Flipkart & Meesho Selling",
+    seoTitle: "Ecommerce Course in Bagdogra, Siliguri: Shopify, Amazon",
     definition:
       "Ecommerce Expert — Industry Level teaches you to set up and run online stores the way agencies do: Shopify store setup with products, payments and shipping, selling on Amazon, Flipkart and Meesho, product photography and listings, and order, inventory and customer handling.",
     faq: [
@@ -501,7 +518,7 @@ export const COURSE_ANSWERS: Record<string, Partial<CourseContent>> = {
   },
   "Ecommerce Expert (Job Ready)": {
     shortName: "Ecommerce Expert (Job Ready)",
-    seoTitle: "Ecommerce Job-Ready Course in Bagdogra — Stores, Ads, SEO & Live Projects",
+    seoTitle: "Job-Ready Ecommerce Course in Bagdogra, Siliguri",
     definition:
       "Ecommerce Expert — Job Ready is CODE's complete eight-month ecommerce programme: everything in the Industry Level course plus Meta and Google ads for ecommerce, SEO and content for product pages, email and WhatsApp retention marketing, reporting and profitability, and live client projects with interview preparation.",
     faq: [
@@ -529,7 +546,7 @@ export const COURSE_ANSWERS: Record<string, Partial<CourseContent>> = {
   },
   "Digital Marketing Basics": {
     shortName: "Digital Marketing Basics",
-    seoTitle: "Digital Marketing Course in Bagdogra — Social Media, Meta Ads & Local SEO",
+    seoTitle: "Digital Marketing Course in Bagdogra, Siliguri",
     definition:
       "Digital Marketing — Basics is a two-month introduction to promoting a business online: Instagram and Facebook marketing, Meta Ads campaigns, Google Business Profile and local SEO basics, Canva for content, and WhatsApp marketing with lead handling.",
     faq: [
@@ -557,7 +574,7 @@ export const COURSE_ANSWERS: Record<string, Partial<CourseContent>> = {
   },
   "A.I. Prompt Engineering": {
     shortName: "AI Prompt Engineering",
-    seoTitle: "AI Prompt Engineering Course in Bagdogra — ChatGPT & Gemini for Work",
+    seoTitle: "AI & ChatGPT Course in Bagdogra, Siliguri",
     definition:
       "AI Prompt Engineering at CODE, Bagdogra, teaches students, professionals, teachers and business owners to use AI tools such as ChatGPT, Gemini and image generators productively: how assistants work and where they fail, prompt structure, AI for writing, research, study, office work and design, automating repetitive tasks, and responsible, fact-checked use. No coding is required.",
     faq: [
@@ -588,4 +605,4 @@ export const COURSE_ANSWERS: Record<string, Partial<CourseContent>> = {
 // Last significant edit to the course copy above. Shown on every course page,
 // sent as WebPage.dateModified and used as the sitemap lastmod. Bump it when
 // the words change, not on deploy.
-export const COURSE_CONTENT_UPDATED = "2026-10-14";
+export const COURSE_CONTENT_UPDATED = "2026-12-25";

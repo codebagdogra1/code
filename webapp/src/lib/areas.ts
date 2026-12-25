@@ -87,7 +87,7 @@ export const AREAS: Area[] = [
       {
         type: "ul",
         items: [
-          `School students after Class 10 or 12 who want a first, recognised qualification — usually ${ctx.c("CCA")} or ${ctx.c("DCA")}; the guide on [which course after Class 10 or 12](/guides/which-computer-course-after-class-10-or-12) explains the choice.`,
+          `School students after Class 10 or 12 who want a first computer qualification — usually ${ctx.c("CCA")} or ${ctx.c("DCA")}; the guide on [which course after Class 10 or 12](/guides/which-computer-course-after-class-10-or-12) explains the choice.`,
           `Home-makers and older learners starting from zero — ${ctx.c("CCA", "CCA")} begins with the keyboard, not with assumptions.`,
           `Shop and business owners in the Bagdogra bazar who want to sell on WhatsApp, Meesho or Amazon — ${ctx.c("Digital Marketing Basics", "digital marketing")} and ${ctx.c("Ecommerce Expert (Industry Level)", "ecommerce")}.`,
         ],

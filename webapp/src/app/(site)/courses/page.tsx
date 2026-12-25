@@ -8,17 +8,20 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { JsonLd } from "@/components/JsonLd";
 import { getCourses } from "@/lib/content";
 import { PHOTO, TRACK_PHOTO, VIDEO } from "@/lib/maps-photos";
-import { OG_IMAGE, breadcrumbSchema, courseListSchema } from "@/lib/seo";
+import { COURSE_CONTENT_UPDATED } from "@/lib/course-content";
+import { OG_IMAGE, breadcrumbSchema, courseListSchema, webPageSchema } from "@/lib/seo";
 import { PHONE_DISPLAY, whatsappLink } from "@/lib/site";
 
 export const revalidate = 300;
 
+const DESCRIPTION =
+  "Compare every computer course at CODE, Bagdogra by duration, level and who it suits: CCA, DCA, ADCA, web design, ecommerce, digital marketing and AI.";
+
 export const metadata: Metadata = {
-  title: "Computer Courses in Bagdogra",
-  description:
-    "All courses at CODE Bagdogra with duration and syllabus: CCA, DCA, ADCA, Web Design, Ecommerce Expert, Digital Marketing and AI Prompt Engineering. Monthly installment plans available.",
+  title: "Computer Courses in Bagdogra, Siliguri",
+  description: DESCRIPTION,
   alternates: { canonical: "/courses" },
-  openGraph: { ...OG_IMAGE, url: "/courses", title: "Computer Courses in Bagdogra | CODE" },
+  openGraph: { ...OG_IMAGE, url: "/courses", title: "Computer Courses in Bagdogra, Siliguri | CODE" },
 };
 
 export default async function CoursesPage() {
@@ -28,6 +31,7 @@ export default async function CoursesPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Courses", path: "/courses" }])} />
+      <JsonLd data={webPageSchema({ path: "/courses", name: "Computer courses in Bagdogra, Siliguri", description: DESCRIPTION, dateModified: COURSE_CONTENT_UPDATED, type: "CollectionPage", image: PHOTO.labBatch.src })} />
       {courses.length > 0 && (
         <JsonLd
           data={courseListSchema(
@@ -37,7 +41,7 @@ export default async function CoursesPage() {
       )}
 
       <PhotoSplit photo={PHOTO.labBatch} priority>
-        <SectionHeading as="h1" title="Every course in one place" lead="Pick a track, compare durations and read the syllabus. Ask at the desk or on WhatsApp for the current fee and batch." />
+        <SectionHeading as="h1" title="Computer courses in Bagdogra, Siliguri" lead="Every course in one place. Pick a track, compare durations and read the syllabus. Ask at the desk or on WhatsApp for the current fee and batch." />
         {tracks.length > 1 && (
           <div className="mt-7 flex flex-wrap gap-2">
             {tracks.map((t) => (
@@ -81,28 +85,29 @@ export default async function CoursesPage() {
       {courses.length > 0 && (
         <section className="bg-white">
           <div className="s-container py-14 sm:py-20">
-            <SectionHeading title="Compare at a glance" />
+            <SectionHeading title="Which course should you start with?" lead="New to computers: CCA. Want office or data-entry work: DCA. Want programming, databases and web basics in one programme: ADCA. Already comfortable on a computer: go straight to web design, ecommerce, digital marketing or AI." />
             <div className="s-card mt-8 overflow-x-auto">
-              <table className="w-full min-w-[40rem] text-sm">
+              <table className="w-full min-w-[52rem] text-sm">
+                <caption className="px-5 pt-4 text-left text-[var(--s-muted)]">All courses compared by level, duration and who they suit</caption>
                 <thead>
                   <tr className="border-b border-[var(--s-line)] text-left text-sm text-[var(--s-muted)]">
-                    <th className="px-5 py-3 font-semibold">Course</th>
-                    <th className="px-5 py-3 font-semibold">Track</th>
-                    <th className="px-5 py-3 font-semibold">Level</th>
-                    <th className="px-5 py-3 font-semibold">Duration</th>
+                    <th scope="col" className="px-5 py-3 font-semibold">Course</th>
+                    <th scope="col" className="px-5 py-3 font-semibold">Take it if</th>
+                    <th scope="col" className="px-5 py-3 font-semibold">Level</th>
+                    <th scope="col" className="px-5 py-3 font-semibold">Duration</th>
                   </tr>
                 </thead>
                 <tbody>
                   {courses.map((c) => (
-                    <tr key={c.id} className="border-b border-[var(--s-line)] last:border-0">
-                      <td className="px-5 py-3 font-semibold text-[var(--s-ink)]">
+                    <tr key={c.id} className="border-b border-[var(--s-line)] align-top last:border-0">
+                      <th scope="row" className="px-5 py-3 text-left font-semibold text-[var(--s-ink)]">
                         <Link href={`/courses/${c.content.slug}`} className="hover:text-[var(--s-accent)]">
                           {c.content.displayName}
                         </Link>
-                      </td>
-                      <td className="px-5 py-3">{c.content.track}</td>
+                      </th>
+                      <td className="px-5 py-3 leading-relaxed">{c.content.depth?.goodFit[0] ?? c.content.whoFor}</td>
                       <td className="px-5 py-3">{c.content.level}</td>
-                      <td className="px-5 py-3">{c.duration ?? "—"}</td>
+                      <td className="whitespace-nowrap px-5 py-3">{c.duration ?? "—"}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -74,6 +74,11 @@ export async function GET() {
     if (c.prerequisites) lines.push(`- Before you join: ${c.prerequisites}`);
     lines.push("", c.definition ?? c.summary, "", `**Who it is for.** ${c.whoFor}`, "");
     if (c.modules.length) lines.push("**Syllabus outline**", "", ...c.modules.map((m) => `- ${m}`), "");
+    if (c.depth) {
+      lines.push("**What you do in each part**", "", ...c.depth.practice.map(([part, task]) => `- ${part}: ${task}`), "");
+      lines.push("**Take this course if**", "", ...c.depth.goodFit.map((t) => `- ${t}`), "");
+      lines.push("**Pick something else if**", "", ...c.depth.poorFit.map((t) => `- ${absolutiseLinks(t)}`), "");
+    }
     if (c.outcomes.length) lines.push("**What you will be able to do**", "", ...c.outcomes.map((o) => `- ${o}`), "");
     if (c.summaryBn) lines.push(`**বাংলায়:** ${c.summaryBn}`, "");
     if (c.summaryHi) lines.push(`**हिंदी में:** ${c.summaryHi}`, "");

@@ -14,7 +14,8 @@
     "waive-installments": "tsx scripts/waive-installments.ts",
     "db:push": "prisma db push",
     "typecheck": "tsc --noEmit",
-    "google:reviews": "node scripts/google-reviews-scrape.mjs"
+    "google:reviews": "node scripts/google-reviews-scrape.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",

@@ -9,6 +9,7 @@
 // Article.dateModified and used as the sitemap lastmod.
 
 import type { FaqItem } from "./course-content";
+import { SKILL_GUIDES } from "./guides-skills";
 
 export type Block =
   | { type: "p"; text: string }
@@ -33,6 +34,8 @@ export type Guide = {
   /** Search title (≤ 60 chars where possible); falls back to title. */
   seoTitle?: string;
   description: string;
+  /** Search-result description, at most 160 characters. */
+  metaDescription: string;
   /** The one-paragraph answer shown first and used as the quotable summary. */
   tldr: (ctx: GuideContext) => string;
   published: string; // ISO date
@@ -52,13 +55,15 @@ export const GUIDES: Guide[] = [
   {
     slug: "dca-vs-adca",
     title: "DCA vs ADCA: syllabus, duration and which one to take",
-    seoTitle: "DCA vs ADCA — Difference, Syllabus, Duration & Jobs",
+    seoTitle: "DCA vs ADCA: Difference, Syllabus & Duration",
+    metaDescription:
+      "DCA is a six-month office diploma; ADCA is a twelve-month one that adds programming, databases and web. Compare the syllabus side by side and choose.",
     description:
       "DCA is a six-month diploma in office applications, accounting basics and programming logic. ADCA is a twelve-month advanced diploma that adds programming, databases, web and hardware. Here is how to choose, with the syllabus side by side.",
     tldr: ({ d }) =>
-      `DCA (Diploma in Computer Application) is a diploma that takes ${d("DCA")} and prepares you for office, clerical and data-entry work: advanced MS Office, computerised accounting basics, internet tools and an introduction to programming. ADCA (Advanced Diploma in Computer Application) is a programme that takes ${d("ADCA")} and includes all of that and adds programming in C or Python, databases and SQL, HTML and CSS, graphics, and operating-system, networking and hardware basics. Choose DCA if you need a recognised office qualification quickly; choose ADCA if you want a technical foundation or plan to continue into web design.`,
+      `DCA (Diploma in Computer Application) is a diploma that takes ${d("DCA")} and prepares you for office, clerical and data-entry work: advanced MS Office, computerised accounting basics, internet tools and an introduction to programming. ADCA (Advanced Diploma in Computer Application) is a programme that takes ${d("ADCA")} and includes all of that and adds programming in C or Python, databases and SQL, HTML and CSS, graphics, and operating-system, networking and hardware basics. Choose DCA if you need an office qualification quickly; choose ADCA if you want a technical foundation or plan to continue into web design.`,
     published: "2026-10-14",
-    updated: "2026-10-14",
+    updated: "2026-12-25",
     courses: ["DCA", "ADCA", "CCA"],
     body: ({ d, c }) => [
       { type: "h2", text: "What is the difference between DCA and ADCA?" },
@@ -92,7 +97,7 @@ export const GUIDES: Guide[] = [
         items: [
           "Students after Class 10 or 12 who want a diploma that employers in offices recognise.",
           "Graduates applying for clerical, back-office, data-entry or computer-operator posts, where DCA is one of the most commonly asked-for computer qualifications.",
-          `Anyone who has finished ${c("CCA")} and wants the next, recognised step without a year-long commitment.`,
+          `Anyone who has finished ${c("CCA")} and wants the next step without a year-long commitment.`,
         ],
       },
       { type: "h2", text: "Who should take ADCA?" },
@@ -144,13 +149,15 @@ export const GUIDES: Guide[] = [
   {
     slug: "which-computer-course-after-class-10-or-12",
     title: "Which computer course should you take after Class 10 or 12 in Siliguri or Bagdogra?",
-    seoTitle: "Which Computer Course After Class 10 or 12? (Siliguri · Bagdogra)",
+    seoTitle: "Which Computer Course After Class 10 or 12?",
+    metaDescription:
+      "Office job, websites, online selling or AI? Match your goal to the right computer course after Class 10 or 12, with durations. For Siliguri and Bagdogra.",
     description:
       "A plain guide for students and parents in Bagdogra and Siliguri: match your goal — office job, diploma, websites, online selling, marketing or AI — to the right course and duration.",
     tldr: ({ d }) =>
-      `If you have never used a computer properly, start with CCA (${d("CCA")}). If you want a recognised qualification for office or clerical jobs, take DCA (${d("DCA")}). If you want a technical foundation in one go, take ADCA (${d("ADCA")}). If you already know the basics and want a skill with its own career path, choose Web Design (${d("Web Design Basic")} to start), Ecommerce (${d("Ecommerce Expert (Industry Level)")} or ${d("Ecommerce Expert (Job Ready)")}), Digital Marketing (${d("Digital Marketing Basics")}) or AI Prompt Engineering (${d("A.I. Prompt Engineering")}). All are taught in person at CODE in Bagdogra.`,
+      `If you have never used a computer properly, start with CCA (${d("CCA")}). If you want a qualification for office or clerical jobs, take DCA (${d("DCA")}). If you want a technical foundation in one go, take ADCA (${d("ADCA")}). If you already know the basics and want a skill with its own career path, choose Web Design (${d("Web Design Basic")} to start), Ecommerce (${d("Ecommerce Expert (Industry Level)")} or ${d("Ecommerce Expert (Job Ready)")}), Digital Marketing (${d("Digital Marketing Basics")}) or AI Prompt Engineering (${d("A.I. Prompt Engineering")}). All are taught in person at CODE in Bagdogra.`,
     published: "2026-10-14",
-    updated: "2026-10-14",
+    updated: "2026-12-25",
     courses: ["CCA", "DCA", "ADCA", "Web Design Basic", "Ecommerce Expert (Industry Level)", "Digital Marketing Basics", "A.I. Prompt Engineering"],
     body: ({ d, c }) => [
       { type: "h2", text: "Start with your goal, not the course name" },
@@ -164,7 +171,7 @@ export const GUIDES: Guide[] = [
         head: ["Your goal", "Start with", "Duration", "Then"],
         rows: [
           ["Be comfortable with a computer for school, college or daily life", c("CCA"), d("CCA"), "DCA"],
-          ["A recognised diploma for office, clerical or data-entry jobs", c("DCA"), d("DCA"), "ADCA or Web Design"],
+          ["A diploma for office, clerical or data-entry jobs", c("DCA"), d("DCA"), "ADCA or Web Design"],
           ["A full technical foundation: programming, databases, web, hardware", c("ADCA"), d("ADCA"), "Web Design"],
           ["Build websites, freelance or work as a junior developer", c("Web Design Basic"), d("Web Design Basic"), c("Web Design Advanced")],
           ["Sell online — your own store or Amazon, Flipkart, Meesho", c("Ecommerce Expert (Industry Level)", "Ecommerce Expert"), d("Ecommerce Expert (Industry Level)"), c("Ecommerce Expert (Job Ready)", "Job Ready")],
@@ -230,7 +237,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "how-to-choose-a-computer-institute-in-bagdogra",
     title: "How to choose a computer institute in Bagdogra or Siliguri: 8 things to check",
-    seoTitle: "How to Choose a Computer Institute in Bagdogra or Siliguri",
+    seoTitle: "How to Choose a Computer Institute in Siliguri",
+    metaDescription:
+      "Eight things to check at any computer institute in Bagdogra or Siliguri before you pay: practice time, batch size, syllabus, receipts, certificate and reviews.",
     description:
       "Eight questions to ask any computer training centre near Bagdogra or Siliguri before you pay — about practice time, batch size, syllabus, fees, receipts, certificates, timings and reviews — and how CODE answers each.",
     tldr: () =>
@@ -311,7 +320,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "computer-course-fees-and-monthly-plans",
     title: "Computer course fees at CODE Bagdogra: how the monthly plans work",
-    seoTitle: "Computer Course Fees in Bagdogra — How Monthly Plans Work",
+    seoTitle: "Computer Course Fees in Bagdogra: Monthly Plans",
+    metaDescription:
+      "How fees work at CODE, Bagdogra: pay in full or one installment per month of the course, with a printed receipt each time and no hidden charges.",
     description:
       "How fees work at CODE, Bagdogra: one full-payment fee or a monthly plan with one installment per month of the course, a printed receipt every time, no hidden charges. Fees are quoted at the desk or on WhatsApp.",
     tldr: () =>
@@ -406,7 +417,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "computer-courses-for-shop-owners-sell-online",
     title: "Computer courses for shop owners in Siliguri and Bagdogra who want to sell online",
-    seoTitle: "Sell Online from Siliguri: Ecommerce & Marketing Courses for Shop Owners",
+    seoTitle: "Sell Online: Courses for Shop Owners in Siliguri",
+    metaDescription:
+      "For shop owners in Siliguri and Bagdogra: which course teaches Amazon, Flipkart, Meesho, Shopify, Google Business Profile and Meta Ads, and where to start.",
     description:
       "For shop and small-business owners around Siliguri and Bagdogra: which course teaches you to sell on Amazon, Flipkart, Meesho or your own Shopify store, run Meta ads, fix your Google Business Profile and use AI for daily work.",
     tldr: ({ d }) =>
@@ -475,13 +488,15 @@ export const GUIDES: Guide[] = [
   {
     slug: "dca-course-details",
     title: "DCA course: full form, syllabus, duration, eligibility and jobs after DCA",
-    seoTitle: "DCA Course — Full Form, Syllabus, Duration, Eligibility & Jobs",
+    seoTitle: "DCA Course: Full Form, Syllabus, Eligibility & Jobs",
+    metaDescription:
+      "DCA means Diploma in Computer Application. See the module-wise syllabus, who can join, the jobs that ask for it, and how it compares with ADCA, CCC and BCA.",
     description:
       "DCA stands for Diploma in Computer Application. What the six-month diploma covers module by module, who can join, what the certificate is, which jobs ask for it, and how DCA compares with CCA, ADCA, CCC and BCA — from the trainers at CODE, Bagdogra.",
     tldr: ({ d }) =>
       `DCA is the Diploma in Computer Application: a ${d("DCA")} diploma in advanced MS Office (Word, Excel, PowerPoint, Access basics), computerised accounting fundamentals, internet, email and cloud tools, an introduction to programming logic, basic graphics and a project. Anyone who has passed Class 10 can join; no earlier computer course is required. It is the qualification most often listed for office assistant, data-entry, computer-operator and back-office roles. At CODE in Bagdogra it is taught in person at a computer with a monthly fee plan and a CODE certificate on completion.`,
     published: "2026-10-14",
-    updated: "2026-10-14",
+    updated: "2026-12-25",
     courses: ["DCA", "CCA", "ADCA"],
     body: ({ d, c }) => [
       { type: "h2", text: "What is the full form of DCA?" },
@@ -513,7 +528,7 @@ export const GUIDES: Guide[] = [
         items: [
           "Students who have passed Class 10 or Class 12, in any stream.",
           "College students and graduates applying for office or clerical posts.",
-          "Working adults and home-makers who want a recognised computer qualification.",
+          "Working adults and home-makers who want a computer qualification.",
           `No earlier computer course is required. If you have never used a computer, ${c("CCA")} first (${d("CCA")}) makes the first weeks of DCA much easier.`,
         ],
       },
@@ -579,7 +594,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "adca-course-details",
     title: "ADCA course: full form, syllabus, duration and what you can do after it",
-    seoTitle: "ADCA Course — Full Form, Syllabus, Duration & Scope",
+    seoTitle: "ADCA Course: Full Form, Syllabus & Duration",
+    metaDescription:
+      "ADCA means Advanced Diploma in Computer Application. See the twelve-month syllabus, who should join, what you can do after it, and ADCA versus BCA.",
     description:
       "ADCA stands for Advanced Diploma in Computer Application. The twelve-month syllabus module by module — office automation, accounting, C/Python, databases and SQL, HTML/CSS, graphics, OS, networking and hardware — who should join, and what comes after.",
     tldr: ({ d }) =>
@@ -663,7 +680,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "basic-computer-course-for-beginners",
     title: "Basic computer course for beginners in Bagdogra: what you learn in CCA and who it is for",
-    seoTitle: "Basic Computer Course for Beginners in Bagdogra (CCA)",
+    seoTitle: "Basic Computer Course for Beginners: What You Learn",
+    metaDescription:
+      "What a basic computer course teaches, how long it takes and who joins: students, home-makers, shop staff and seniors. CCA at CODE, Bagdogra, near Siliguri.",
     description:
       "Starting from zero? What a basic computer course should teach — Windows, typing, MS Word, Excel, PowerPoint, email, internet and digital safety — how long it takes, who joins (students, home-makers, shop staff, senior citizens) and how classes work in Bengali, Hindi or English.",
     tldr: ({ d }) =>
@@ -739,7 +758,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "computer-courses-for-office-and-data-entry-jobs",
     title: "Computer courses for office, data-entry and computer-operator jobs in Siliguri and Bagdogra",
-    seoTitle: "Computer Course for Data Entry, Office & Computer Operator Jobs",
+    seoTitle: "Computer Course for Office & Data-Entry Jobs",
+    metaDescription:
+      "The computer skills office, data-entry and operator jobs test, the course that teaches each one, and a checklist to try before you apply.",
     description:
       "Which computer skills office, data-entry and computer-operator jobs around Siliguri actually test — typing speed, MS Word, Excel, email, accounting basics — and which course at CODE Bagdogra teaches each one. Includes a practical skills checklist.",
     tldr: ({ d }) =>
@@ -812,7 +833,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "best-computer-courses-for-the-future",
     title: "Best computer courses to learn in 2026 for a job or your own business, from Siliguri or Bagdogra",
-    seoTitle: "Best Computer Courses to Learn in 2026 (Job or Business) — Siliguri",
+    seoTitle: "Best Computer Courses to Learn in 2026–27",
+    metaDescription:
+      "AI tools, web design, ecommerce, digital marketing, data and office skills: who each suits, how long it takes and whether it needs coding. No salary promises.",
     description:
       "An honest ranking of computer skills worth learning now — AI tools, web design, ecommerce, digital marketing, data and office skills — matched to the courses at CODE Bagdogra, with who each one suits and how long it takes. No salary promises.",
     tldr: ({ d }) =>
@@ -892,6 +915,7 @@ export const GUIDES: Guide[] = [
       },
     ],
   },
+  ...SKILL_GUIDES,
 ];
 
 export function guideBySlug(slug: string): Guide | undefined {
@@ -900,7 +924,19 @@ export function guideBySlug(slug: string): Guide | undefined {
 
 /** Guides that mention a catalogue course, for the "Helpful guides" block on course pages. */
 export function guidesForCourse(courseName: string): Guide[] {
-  return GUIDES.filter((g) => g.courses.includes(courseName));
+  // Most specific first: a guide about one course beats one that mentions seven.
+  return GUIDES.filter((g) => g.courses.includes(courseName))
+    .sort((a, b) => a.courses.length - b.courses.length)
+    .slice(0, 6);
+}
+
+/** Guides to read next: those sharing the most courses, then the following ones in order, so every guide gets linked. */
+export function relatedGuides(guide: Guide, count = 4): Guide[] {
+  const start = GUIDES.indexOf(guide);
+  const rest = [...GUIDES.slice(start + 1), ...GUIDES.slice(0, start)];
+  const shared = (g: Guide) => g.courses.filter((c) => guide.courses.includes(c)).length;
+  const closest = [...rest].sort((a, b) => shared(b) - shared(a)).slice(0, Math.ceil(count / 2));
+  return [...closest, ...rest.filter((g) => !closest.includes(g))].slice(0, count);
 }
 
 // ---------------------------------------------------------------------------
@@ -960,6 +996,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     definition:
       "Keeping ledgers, invoices and reports in accounting software instead of on paper; DCA and ADCA cover the fundamentals so a student can maintain basic accounts on a computer.",
     course: "DCA",
+    guide: "tally-and-accounting-course-siliguri-bagdogra",
   },
   {
     term: "Programming logic",
@@ -1058,7 +1095,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     definition:
       "Widely used Indian accounting software for vouchers, ledgers, GST invoices and reports; DCA and ADCA cover computerised accounting fundamentals that transfer to Tally and similar software — ask at the desk which package the current batch practises on.",
     course: "DCA",
-    guide: "dca-course-details",
+    guide: "tally-and-accounting-course-siliguri-bagdogra",
   },
   {
     term: "Data entry",
@@ -1089,13 +1126,14 @@ export const GLOSSARY: GlossaryTerm[] = [
     definition:
       "Microsoft's spreadsheet program for tables, formulas, sorting and filtering, charts and simple accounts; taught at a working level in CCA and at an advanced level (data tools, lookups, reports) in DCA and ADCA.",
     course: "DCA",
+    guide: "excel-skills-for-office-jobs",
   },
   {
     term: "Python",
     definition:
       "A beginner-friendly, general-purpose programming language used for automation, data work and web back ends; ADCA teaches programming fundamentals in C or Python.",
     course: "ADCA",
-    guide: "adca-course-details",
+    guide: "learn-coding-python-c-siliguri-bagdogra",
   },
   {
     term: "C programming",
@@ -1103,7 +1141,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     definition:
       "A foundational programming language that teaches how programs really work — variables, memory, loops and functions; one of the two options for the programming-fundamentals module of ADCA.",
     course: "ADCA",
-    guide: "adca-course-details",
+    guide: "learn-coding-python-c-siliguri-bagdogra",
   },
   {
     term: "Domain and hosting",
@@ -1131,6 +1169,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     definition:
       "A browser-based design tool for social-media posts, posters, menus and simple videos without design training; used for content creation in Digital Marketing — Basics.",
     course: "Digital Marketing Basics",
+    guide: "graphic-design-course-siliguri-bagdogra",
   },
   {
     term: "ChatGPT and Gemini",
@@ -1138,7 +1177,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     definition:
       "Conversational AI assistants from OpenAI and Google that write, summarise, research and answer questions from a text prompt; the main tools used in the AI Prompt Engineering course, alongside AI image tools.",
     course: "A.I. Prompt Engineering",
-    guide: "best-computer-courses-for-the-future",
+    guide: "how-to-write-chatgpt-prompts",
   },
   {
     term: "CCC (NIELIT)",
@@ -1154,10 +1193,40 @@ export const GLOSSARY: GlossaryTerm[] = [
       "A three-year university degree in computer applications; DCA and ADCA are shorter institute diplomas that many students take alongside a degree in another subject or before deciding on one.",
     guide: "adca-course-details",
   },
+  {
+    term: "Voucher",
+    aka: ["voucher entry"],
+    definition:
+      "The record of a single transaction in accounting software, such as a sale, purchase, payment or receipt; every ledger and report is built from vouchers. Taught in the accounting module of DCA and ADCA.",
+    course: "DCA",
+    guide: "tally-and-accounting-course-siliguri-bagdogra",
+  },
+  {
+    term: "Pivot table",
+    definition:
+      "An Excel tool that summarises a long list without formulas, for example total sales for each item or month, by dragging columns into rows and values.",
+    course: "DCA",
+    guide: "excel-skills-for-office-jobs",
+  },
+  {
+    term: "VLOOKUP and XLOOKUP",
+    aka: ["lookup formula"],
+    definition:
+      "Excel functions that find a value in another list, such as the price of an item from its code. XLOOKUP is newer and looks in any direction; VLOOKUP works in older versions and only looks to the right.",
+    course: "DCA",
+    guide: "excel-skills-for-office-jobs",
+  },
+  {
+    term: "Vector and raster",
+    definition:
+      "Two kinds of image. Raster images, such as photos, are made of pixels and blur when enlarged; vector images, such as logos, are made of lines and stay sharp at any size.",
+    course: "ADCA",
+    guide: "graphic-design-course-siliguri-bagdogra",
+  },
 ];
 
 // Last significant edit to the glossary. Shown on the page and sent as lastmod.
-export const GLOSSARY_UPDATED = "2026-10-14";
+export const GLOSSARY_UPDATED = "2026-12-25";
 
 export function termId(term: string): string {
   return term.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");

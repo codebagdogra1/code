@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { JsonLd } from "@/components/JsonLd";
 import { getCourses } from "@/lib/content";
 import { PHOTO } from "@/lib/maps-photos";
-import { OG_IMAGE, breadcrumbSchema, organizationId, siteUrl } from "@/lib/seo";
+import { OG_IMAGE, breadcrumbSchema, orgRef, webPageSchema } from "@/lib/seo";
 import {
   ADDRESS_LINES,
   AREAS_SERVED,
@@ -18,14 +18,15 @@ import {
   LANDMARKS,
   PHONE_DISPLAY,
   PHONE_TEL,
+  SITE_CONTENT_UPDATED,
   whatsappLink,
 } from "@/lib/site";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Contact & Directions — Lokenath Nagar Road, Bagdogra",
-  description: "Contact CODE computer centre in Bagdogra: phone +91 96358 09537, WhatsApp, email, address near K1 Fitness Gym, map, hours Mon–Sat 11 AM–9 PM. Enquire about courses, fees and batches.",
+  title: "Contact & Directions",
+  description: "Call or WhatsApp CODE on +91 96358 09537. Lokenath Nagar Road, near K1 Fitness Gym, Bagdogra, Siliguri. Open Mon–Sat, 11 AM–9 PM. Map and directions.",
   alternates: { canonical: "/contact" },
   openGraph: { ...OG_IMAGE, url: "/contact", title: "Contact CODE Bagdogra" },
 };
@@ -37,7 +38,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "ContactPage", url: `${siteUrl()}/contact`, mainEntity: { "@id": organizationId() } }} />
+      <JsonLd data={{ ...webPageSchema({ path: "/contact", name: "Contact CODE, Bagdogra", description: "Phone, WhatsApp, email, address, hours and directions.", dateModified: SITE_CONTENT_UPDATED, type: "ContactPage", image: PHOTO.frontDesk.src }), mainEntity: orgRef() }} />
 
       <PhotoSplit photo={PHOTO.frontDesk} priority position="50% 45%">
         <SectionHeading as="h1" title="Talk to us" lead="Ask about a course, fees, batch timings or directions. WhatsApp is fastest; the form reaches the same desk." />

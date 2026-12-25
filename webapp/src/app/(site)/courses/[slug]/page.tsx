@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CourseCard } from "@/components/site/CourseCard";
 import { Faq } from "@/components/site/Faq";
+import { RichText } from "@/components/site/GuideBlocks";
 import { PhotoStrip } from "@/components/site/PhotoStrip";
 import { JsonLd } from "@/components/JsonLd";
 import { getCourseBySlug, getCourses } from "@/lib/content";
@@ -24,8 +25,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const course = await getCourseBySlug(slug);
   if (!course) return { title: "Course not found" };
   const c = course.content;
-  const title = c.seoTitle ?? `${c.shortName ?? c.displayName} Course in Bagdogra — Syllabus & Duration`;
-  const description = c.definition ?? c.summary;
+  const title = c.seoTitle ?? `${c.shortName ?? c.displayName} Course in Bagdogra, Siliguri`;
+  const description = c.depth?.metaDescription ?? c.summary;
   return {
     // The template would append "| CODE Bagdogra"; these titles already carry the place.
     title: { absolute: `${title} | CODE` },
@@ -70,10 +71,11 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           outcomes: c.outcomes,
           prerequisites: c.prerequisites,
           whoFor: c.whoFor,
+          image: photo.src,
         })}
       />
       {faq.length > 0 && <JsonLd data={faqSchema(faq)} />}
-      <JsonLd data={webPageSchema({ path: `/courses/${slug}`, name: title, description: c.definition ?? c.summary, dateModified: COURSE_CONTENT_UPDATED, type: "ItemPage" })} />
+      <JsonLd data={webPageSchema({ path: `/courses/${slug}`, name: title, description: c.definition ?? c.summary, dateModified: COURSE_CONTENT_UPDATED, type: "ItemPage", image: photo.src })} />
 
       <section className="s-band text-white">
         <div className="s-container py-14 sm:py-20">
@@ -83,7 +85,10 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           <div className="mt-6 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
             <div>
               <p className="s-eyebrow s-eyebrow--light">{c.track} · {c.level}</p>
-              <h1 className="mt-3 text-4xl leading-tight text-white sm:text-5xl">{c.displayName}</h1>
+              <h1 className="mt-3 text-4xl leading-tight text-white sm:text-5xl">
+                {c.displayName}
+                <span className="mt-2 block text-xl font-semibold text-white/80 sm:text-2xl">Course in Bagdogra, Siliguri</span>
+              </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">{c.summary}</p>
               <p className="mt-4 text-sm text-white/60">
                 Course information updated <time dateTime={COURSE_CONTENT_UPDATED}>{formatDate(COURSE_CONTENT_UPDATED)}</time>
@@ -226,6 +231,52 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           )}
         </div>
       </section>
+
+      {c.depth && (
+        <section className="border-t border-[var(--s-line)] bg-white">
+          <div className="s-container grid gap-12 py-14 sm:py-20 lg:grid-cols-[1.15fr_0.85fr]">
+            <div className="min-w-0">
+              <h2 className="text-2xl sm:text-3xl">What you do in each part of {short}</h2>
+              <table className="mt-6 w-full text-left">
+                <thead className="sr-only">
+                  <tr>
+                    <th scope="col">Part of the course</th>
+                    <th scope="col">What you do at the computer</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {c.depth.practice.map(([part, task]) => (
+                    <tr key={part} className="block border-b border-[var(--s-line)] py-3 align-top last:border-0 sm:table-row sm:py-0">
+                      <th scope="row" className="block font-semibold text-[var(--s-ink)] sm:table-cell sm:w-[38%] sm:py-3 sm:pr-6">{part}</th>
+                      <td className="mt-1 block leading-relaxed text-[var(--s-body)] sm:mt-0 sm:table-cell sm:py-3">{task}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="space-y-10">
+              <div>
+                <h2 className="text-2xl">Take {short} if</h2>
+                <ul className="mt-4 list-disc space-y-3 pl-5 leading-relaxed marker:text-[var(--s-accent)]">
+                  {c.depth.goodFit.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h2 className="text-2xl">Pick something else if</h2>
+                <ul className="mt-4 list-disc space-y-3 pl-5 leading-relaxed marker:text-[var(--s-muted)]">
+                  {c.depth.poorFit.map((t) => (
+                    <li key={t}>
+                      <RichText text={t} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {faq.length > 0 && (
         <section className="bg-[var(--s-paper-2)]">

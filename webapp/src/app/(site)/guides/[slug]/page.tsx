@@ -6,7 +6,8 @@ import { GuideBlocks } from "@/components/site/GuideBlocks";
 import { JsonLd } from "@/components/JsonLd";
 import { getCourses } from "@/lib/content";
 import { contentFor } from "@/lib/course-content";
-import { GUIDES, formatDate, guideBySlug, guideContext, type Block } from "@/lib/guides";
+import { GUIDES, formatDate, guideBySlug, guideContext, relatedGuides, type Block } from "@/lib/guides";
+import { TRACK_PHOTO } from "@/lib/maps-photos";
 import { OG_IMAGE, articleSchema, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { BUSINESS_NAME, whatsappLink } from "@/lib/site";
 
@@ -22,15 +23,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!guide) return { title: "Guide not found" };
   const title = guide.seoTitle ?? guide.title;
   return {
-    title: { absolute: `${title} | CODE Bagdogra` },
-    description: guide.description,
+    title: { absolute: `${title} | CODE` },
+    description: guide.metaDescription,
     alternates: { canonical: `/guides/${slug}` },
     openGraph: {
       ...OG_IMAGE,
       type: "article",
       url: `/guides/${slug}`,
       title: `${title} | CODE Bagdogra`,
-      description: guide.description,
+      description: guide.metaDescription,
       publishedTime: guide.published,
       modifiedTime: guide.updated,
       authors: [BUSINESS_NAME],
@@ -49,7 +50,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const tldr = guide.tldr(ctx);
   const faq = blocks.flatMap((b) => (b.type === "faq" ? b.items : []));
   const related = guide.courses.map((name) => courses.find((c) => c.name === name)).filter((c): c is NonNullable<typeof c> => !!c).slice(0, 3);
-  const others = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 4);
+  const others = relatedGuides(guide);
   const sections = blocks.filter((b): b is Extract<Block, { type: "h2" }> => b.type === "h2");
 
   return (
@@ -68,7 +69,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           description: guide.description,
           published: guide.published,
           updated: guide.updated,
-          aboutCourseSlugs: guide.courses.map((n) => contentFor(n).slug),
+          aboutCourses: guide.courses.map((n) => ({ name: contentFor(n).displayName, slug: contentFor(n).slug })),
+          image: TRACK_PHOTO[contentFor(guide.courses[0]).track].src,
         })}
       />
       {faq.length > 0 && <JsonLd data={faqSchema(faq)} />}

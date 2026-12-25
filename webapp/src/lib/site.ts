@@ -87,4 +87,4 @@ export const SAME_AS: string[] = [GOOGLE_MAPS_URL];
 
 // Last significant edit to the static page copy (home, about, contact,
 // courses hub). Sent as sitemap lastmod — change it only when words change.
-export const SITE_CONTENT_UPDATED = "2026-10-14";
+export const SITE_CONTENT_UPDATED = "2026-12-25";

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { prisma } from "@/lib/db";
 import { contentFor, type CourseContent } from "@/lib/course-content";
 
@@ -50,7 +51,8 @@ function toMedia(
 
 const mediaSelect = { id: true, width: true, height: true, alt: true } as const;
 
-export async function getCourses(): Promise<PublicCourse[]> {
+// Deduplicated per request: the page, its schema and the footer all ask for it.
+export const getCourses = cache(async (): Promise<PublicCourse[]> => {
   try {
     const rows = await prisma.course.findMany({
       where: { isActive: true },
@@ -79,7 +81,7 @@ export async function getCourses(): Promise<PublicCourse[]> {
     console.error("[content] courses unavailable", error);
     return [];
   }
-}
+});
 
 export async function getCourseBySlug(slug: string): Promise<PublicCourse | null> {
   const courses = await getCourses();
