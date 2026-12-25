@@ -13,8 +13,8 @@ const DESCRIPTION =
   "One-sentence definitions of computer course terms — CCA, DCA, ADCA, MS Office, SQL, HTML and CSS, WordPress, Shopify, marketplace selling, Meta Ads, Google Business Profile, prompt engineering — each linked to the course at CODE, Bagdogra, that teaches it.";
 
 export const metadata: Metadata = {
-  title: "Glossary — CCA, DCA, ADCA and Other Computer Course Terms Explained",
-  description: DESCRIPTION,
+  title: "Computer Course Terms: CCA, DCA, ADCA",
+  description: "What CCA, DCA, ADCA, Tally, SQL, SEO, prompt engineering and other computer course terms mean, each in one sentence and linked to where it is taught.",
   alternates: { canonical: "/glossary" },
   openGraph: { ...OG_IMAGE, url: "/glossary", title: "Computer course glossary | CODE Bagdogra", description: DESCRIPTION },
 };

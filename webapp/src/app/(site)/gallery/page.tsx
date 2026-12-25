@@ -4,13 +4,13 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { JsonLd } from "@/components/JsonLd";
 import { getGallery } from "@/lib/content";
 import { MAPS_MEDIA } from "@/lib/maps-photos";
-import { OG_IMAGE, breadcrumbSchema } from "@/lib/seo";
+import { OG_IMAGE, breadcrumbSchema, gallerySchema } from "@/lib/seo";
 import { GOOGLE_MAPS_URL } from "@/lib/site";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Gallery — Inside CODE Computer Centre",
+  title: "Photos & Videos of the Computer Lab",
   description: "Photos and videos of the classrooms, computer lab, classes and events at CODE, Bagdogra.",
   alternates: { canonical: "/gallery" },
   openGraph: { ...OG_IMAGE, url: "/gallery", title: "Gallery | CODE Bagdogra" },
@@ -26,6 +26,7 @@ export default async function GalleryPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Gallery", path: "/gallery" }])} />
+      <JsonLd data={gallerySchema(items)} />
       <section>
         <div className="s-container flex flex-wrap items-end justify-between gap-6 pb-10 pt-14 sm:pt-20">
           <SectionHeading as="h1" title="Inside the centre" lead="The lab, the classes and the people. Tap any photo or video to see it full size." />

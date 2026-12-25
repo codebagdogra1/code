@@ -17,16 +17,19 @@ import { getGoogleReviews } from "@/lib/google-reviews";
 import { FAQ } from "@/lib/course-content";
 import { GUIDES } from "@/lib/guides";
 import { MAPS_MEDIA, PHOTO, TRACK_PHOTO, VIDEO } from "@/lib/maps-photos";
-import { OG_IMAGE, courseListSchema, faqSchema, organizationSchema } from "@/lib/seo";
+import { OG_IMAGE, courseListSchema, faqSchema, organizationSchema, webPageSchema } from "@/lib/seo";
 import {
   ADDRESS_LINES,
   AREAS_SERVED,
   GOOGLE_MAPS_URL,
+  GOOGLE_RATING,
   HOURS,
   LANDMARKS,
   LANGUAGES,
   PHONE_DISPLAY,
+  ONE_LINER,
   PHONE_TEL,
+  SITE_CONTENT_UPDATED,
   whatsappLink,
 } from "@/lib/site";
 
@@ -35,12 +38,21 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   // Absolute: the layout template would otherwise append a second "CODE Bagdogra".
-  title: { absolute: "Computer Courses in Bagdogra & Siliguri | CODE — Computer & Digital Excellence" },
-  description:
-    "CODE is a computer training centre in Bagdogra, Siliguri. CCA, DCA, ADCA, web design, ecommerce, digital marketing and AI prompt engineering with monthly fee plans. Rated 5.0 on Google.",
+  title: { absolute: "Computer Centre in Bagdogra, Siliguri | Courses at CODE" },
+  description: `Computer training centre in Bagdogra, Siliguri: CCA, DCA, ADCA, web design, ecommerce, digital marketing and AI. Monthly fees. Rated ${GOOGLE_RATING} on Google.`,
   alternates: { canonical: "/" },
-  openGraph: { ...OG_IMAGE, url: "/", title: "Computer Courses in Bagdogra & Siliguri | CODE" },
+  openGraph: { ...OG_IMAGE, url: "/", title: "Computer Centre in Bagdogra, Siliguri | CODE" },
 };
+
+// The two decisions most visitors arrive with, then the skills they search for by name.
+const HOME_GUIDES = [
+  "which-computer-course-after-class-10-or-12",
+  "dca-vs-adca",
+  "how-to-choose-a-computer-institute-in-bagdogra",
+  "learn-coding-python-c-siliguri-bagdogra",
+  "excel-skills-for-office-jobs",
+  "tally-and-accounting-course-siliguri-bagdogra",
+].flatMap((slug) => GUIDES.filter((g) => g.slug === slug));
 
 const WHY = [
   {
@@ -80,7 +92,16 @@ export default async function HomePage() {
 
   return (
     <>
-      <JsonLd data={organizationSchema()} />
+      <JsonLd data={organizationSchema(courses.map((c) => ({ name: c.content.displayName, slug: c.content.slug })))} />
+      <JsonLd
+        data={webPageSchema({
+          path: "/",
+          name: "Computer centre in Bagdogra, Siliguri",
+          description: ONE_LINER,
+          dateModified: SITE_CONTENT_UPDATED,
+          image: PHOTO.frontSteps.src,
+        })}
+      />
       <JsonLd data={faqSchema(FAQ)} />
       {courses.length > 0 && (
         <JsonLd
@@ -197,13 +218,13 @@ export default async function HomePage() {
       <section className="mt-16 bg-[var(--s-paper-2)] sm:mt-24" id="guides">
         <div className="s-container py-14 sm:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading title="Read before you choose" lead="DCA or ADCA? Which course after Class 12? How do the monthly plans work? Short, honest answers from the trainers." />
+            <SectionHeading title="Read before you choose" lead="DCA or ADCA? Which course after Class 12? What should a Tally or coding class teach? Short, honest answers from the trainers." />
             <Link href="/guides" className="s-btn s-btn--outline s-btn--sm">
               All guides
             </Link>
           </div>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {GUIDES.slice(0, 3).map((g) => (
+            {HOME_GUIDES.map((g) => (
               <li key={g.slug}>
                 <Link href={`/guides/${g.slug}`} className="s-card block h-full p-5 transition-colors hover:border-[var(--s-ink)]">
                   <span className="font-semibold leading-snug text-[var(--s-ink)]">{g.title}</span>

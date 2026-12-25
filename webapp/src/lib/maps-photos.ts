@@ -18,6 +18,8 @@ export type MapsPhoto = {
   video?: string;
   /** Length shown on the play button, e.g. "0:15". */
   length?: string;
+  /** Date a video first went live on this site, for VideoObject.uploadDate. */
+  published?: string;
 };
 
 export const PHOTO = {
@@ -116,6 +118,7 @@ export const VIDEO = {
     caption: "Inside a coding class",
     video: "/maps/class-coding.mp4",
     length: "0:15",
+    published: "2026-12-25T00:00:00+05:30",
   },
   typing: {
     src: "/maps/typing-practice.jpg",
@@ -125,6 +128,7 @@ export const VIDEO = {
     caption: "Typing practice",
     video: "/maps/typing-practice.mp4",
     length: "0:10",
+    published: "2026-12-25T00:00:00+05:30",
   },
 } satisfies Record<string, MapsPhoto>;
 

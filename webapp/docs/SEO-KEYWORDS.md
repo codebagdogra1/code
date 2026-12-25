@@ -1,6 +1,6 @@
 # Keyword map — what people search, and which page answers it
 
-**Updated:** 14 October 2026. Companion to [SEO-TODO.md](./SEO-TODO.md) (status) and [GBP-KIT.md](./GBP-KIT.md) (owner text).
+**Updated:** 25 December 2026. Companion to [SEO-TODO.md](./SEO-TODO.md) (status) and [GBP-KIT.md](./GBP-KIT.md) (owner text).
 
 No paid keyword tool was available, so volumes are **not** quoted. The clusters below are the recurring query shapes for a one-branch computer institute in India, localised to Bagdogra, Siliguri and the surrounding towns; they match the questions students actually ask at the desk and the review text on the Google listing ("best computer centre in bagdogra", "computer centre in Siliguri", "Diploma in Computer", "programming"). Use Search Console → Performance → Queries after indexing to replace guesswork with real impressions, and add rows here as they appear.
 
@@ -26,7 +26,12 @@ Rules that still apply: one page per intent (no doorway pages per town), no fees
 | Eligibility | dca course eligibility · can i do dca after 10th · adca after 12th | course-details guides, FAQ on `/courses/dca` and `/courses/adca` |
 | Comparison | dca vs adca · difference between dca and adca · adca vs bca · dca or ccc · which is better dca or adca | `/guides/dca-vs-adca`, comparison tables in both course-details guides, glossary terms "BCA", "CCC (NIELIT)" |
 | Jobs / scope | jobs after dca · dca job opportunities · adca scope · computer operator course · data entry course · computer course for govt job | `/guides/dca-course-details` ("Jobs after DCA", "Is DCA government-recognised?"), `/guides/computer-courses-for-office-and-data-entry-jobs` |
-| Accounting | tally course siliguri · computerised accounting course | glossary "Tally" (honest: DCA/ADCA cover accounting fundamentals; ask which package the batch uses), `/courses/dca` |
+| Accounting | tally course siliguri · computerised accounting course | `/guides/tally-and-accounting-course-siliguri-bagdogra` (honest: no separate Tally course), glossary "Tally" and "Voucher", `/courses/dca` |
+| Coding | coding classes siliguri · python course siliguri · c programming course · which language to learn first | `/guides/learn-coding-python-c-siliguri-bagdogra`, `/courses/adca` |
+| Design | graphic design course siliguri · photoshop or coreldraw · visiting card size | `/guides/graphic-design-course-siliguri-bagdogra` |
+| Excel | excel course siliguri · excel formulas for office · excel interview test · vlookup vs xlookup | `/guides/excel-skills-for-office-jobs`, `/courses/dca` |
+| Marketing | digital marketing syllabus · digital marketing course duration | `/guides/what-a-digital-marketing-course-teaches`; "course in siliguri" goes to `/courses/digital-marketing-basics` |
+| AI | how to write chatgpt prompts · chatgpt in bengali | `/guides/how-to-write-chatgpt-prompts`; "ai course siliguri" goes to `/courses/ai-prompt-engineering` |
 
 ## 3. Decision informational — parents and first-timers
 

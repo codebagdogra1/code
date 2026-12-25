@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { GoogleBadge } from "@/components/site/GoogleBadge";
+import { getCourses } from "@/lib/content";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import {
   ADDRESS_LINES,
@@ -14,7 +15,6 @@ import {
 } from "@/lib/site";
 
 const LINKS = [
-  { href: "/courses", label: "All courses" },
   { href: "/offers", label: "Current offers" },
   { href: "/events", label: "Events" },
   { href: "/gallery", label: "Gallery" },
@@ -24,17 +24,36 @@ const LINKS = [
   { href: "/contact", label: "Contact & directions" },
 ];
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const courses = await getCourses();
   const google = getGoogleReviews();
   return (
     <footer className="s-band mt-auto text-white/80">
-      <div className="s-container grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr]">
+      <div className="s-container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.1fr_0.8fr_1fr]">
         <div>
           <div className="inline-block rounded-lg bg-white px-4 py-3">
             <Logo className="h-9 w-auto" />
           </div>
           <p className="mt-5 max-w-sm text-base leading-relaxed">{ONE_LINER}</p>
           <GoogleBadge size="sm" tone="dark" rating={google.rating} count={google.count} href={google.mapsUrl} className="mt-5" />
+        </div>
+
+        <div>
+          <p className="s-eyebrow s-eyebrow--light">Courses</p>
+          <ul className="mt-4 space-y-2.5 text-base">
+            {courses.map((c) => (
+              <li key={c.id}>
+                <Link href={`/courses/${c.content.slug}`} className="hover:text-white">
+                  {c.content.shortName ?? c.content.displayName}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/courses" className="hover:text-white">
+                Compare all courses
+              </Link>
+            </li>
+          </ul>
         </div>
 
         <div>

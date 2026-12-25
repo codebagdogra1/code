@@ -1,7 +1,7 @@
 # Local SEO · AEO · GEO — status board
 
 **Goal:** be the computer institute Google's map pack, AI Overviews, ChatGPT, Perplexity and Gemini name for Bagdogra / Siliguri queries.
-**Updated:** 14 October 2026 (third pass). Companion docs: [playbook](./SEO-LOCAL-AEO-GEO-PLAYBOOK.md) (what the site does + why), [keyword map](./SEO-KEYWORDS.md) (query → page), [GBP kit](./GBP-KIT.md) (paste-ready owner text), [strategy](./SEO-STRATEGY.md), [forensic](./LOCAL-SEO-FORENSIC.md).
+**Updated:** 25 December 2026 (fifth pass). Competitors: [COMPETITORS.md](./COMPETITORS.md). Companion docs: [playbook](./SEO-LOCAL-AEO-GEO-PLAYBOOK.md) (what the site does + why), [keyword map](./SEO-KEYWORDS.md) (query → page), [GBP kit](./GBP-KIT.md) (paste-ready owner text), [strategy](./SEO-STRATEGY.md), [forensic](./LOCAL-SEO-FORENSIC.md).
 
 Legend: `[x]` shipped · `[ ]` open · **Eng** = code · **Owner** = needs the business owner's accounts.
 
@@ -41,6 +41,16 @@ Legend: `[x]` shipped · `[ ]` open · **Eng** = code · **Owner** = needs the b
 - [x] Linked from `/contact` ("How to reach CODE") and `/about`; area pages cross-link; in sitemap and `/llms.txt`. **Deliberately not linked from the home page or nav** (owner decision) — if Search Console shows the pages are crawled but not indexed after 4–6 weeks, add an "Areas we serve" link in the footer
 - [ ] **Owner:** confirm the local facts I could not verify from here — Buribalason ≈ 3 km on the Siliguri road (Bagdogra side of the bridge); Putimari ≈ 3 km (Gossaipur GP); — Kestopur is on the Matigara side of the Siliguri road; Bhujiapani ≈ 2 km (by Airport More); Gossaipur ≈ 3 km; Bihar More is "a few minutes" from Lokenath Nagar Road. Edit `distance`/`travel`/`route` in `src/lib/areas.ts` if wrong
 - [ ] **Owner:** in Google Business Profile → *Service areas*, add the same localities (Upper Bagdogra, Bihar More, Bhujiapani, Shibmandir, Matigara, Siliguri, Naxalbari) so GBP and the site agree
+
+### Shipped 25 Dec — fifth pass (competitor gaps, search snippets, schema repair)
+- [x] **Six skill guides** (`src/lib/guides-skills.ts`): Tally and accounting · coding (Python, C, JavaScript) · graphic design · Excel for office jobs · what a digital marketing course teaches · ChatGPT prompts. Each says plainly where CODE has no separate course. 16 guides total; glossary 38 terms
+- [x] **Course pages deepened** (`src/lib/course-depth.ts`): what you do in each part, "Take it if / Pick something else if", 2–3 more questions each. **Owner: check the "what you do" lines against what is really taught**
+- [x] **Titles and descriptions** rewritten so Google does not cut them off (every guide and area description had been over 180 characters); "Bagdogra, Siliguri" in course titles and H1s
+- [x] **Schema repaired:** pages other than home pointed at an organisation record that was not on the page; every node now carries name, address and phone. Course workload, instructor and offer fields corrected; event address fixed. Added `OfferCatalog`, `ImageGallery` and `VideoObject`
+- [x] Sitemap lists photos and the two class videos; footer links every course; "More guides" now reaches every guide (it always showed the same four)
+- [x] Old addresses fixed: `/brochure.html` redirected to a 404; `/about-us`, `/contact-us`, `/courses.html` and similar now redirect; `/blog` goes to the guides
+- [x] "Recognised" removed where it described CODE's own diploma, since the certificate is not a government one
+- [x] **IndexNow** for Bing/Copilot: after each deploy run `npm run indexnow -- --send`
 
 ### Open — engineering
 - [ ] Add verified profile URLs to `sameAs` (`src/lib/site.ts` → `SAME_AS`) as the owner claims them (Justdial, Facebook, Instagram, YouTube, Bing Places, Apple)

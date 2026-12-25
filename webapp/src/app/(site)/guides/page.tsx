@@ -12,10 +12,10 @@ import { whatsappLink } from "@/lib/site";
 export const revalidate = 300;
 
 const DESCRIPTION =
-  "Plain-language guides for students and parents in Bagdogra and Siliguri: DCA vs ADCA, which course after Class 10 or 12, how to choose an institute, how fees and monthly plans work, and courses for shop owners who want to sell online.";
+  "Honest guides for students, parents and shop owners around Siliguri: DCA or ADCA, courses after Class 12, Tally, Excel, coding, design, marketing and AI.";
 
 export const metadata: Metadata = {
-  title: "Guides — Choosing a Computer Course in Bagdogra & Siliguri",
+  title: "Computer Course Guides for Siliguri",
   description: DESCRIPTION,
   alternates: { canonical: "/guides" },
   openGraph: { ...OG_IMAGE, url: "/guides", title: "Computer course guides | CODE Bagdogra", description: DESCRIPTION },

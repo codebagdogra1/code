@@ -20,12 +20,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const area = areaBySlug(slug);
   if (!area) return { title: "Area not found" };
+  const title = `Computer Course ${area.slug === "upper-bagdogra" || area.slug === "station-more" ? "in" : "near"} ${area.name.replace(/ \(.*\)$/, "")}: DCA, ADCA & More`;
+  const description = `Computer courses for students from ${area.name}. One centre, in Bagdogra (${area.distance}): CCA, DCA, ADCA, web design, AI. Open Mon–Sat.`;
   return {
-    title: { absolute: `${area.seoTitle} | CODE Bagdogra` },
-    description: area.description,
+    title: { absolute: `${title} | CODE` },
+    description,
     keywords: [`computer course ${area.name}`, `computer centre near ${area.name}`, ...(area.aka ?? []).map((n) => `computer class ${n}`)],
     alternates: { canonical: `/areas/${slug}` },
-    openGraph: { ...OG_IMAGE, url: `/areas/${slug}`, title: `${area.seoTitle} | CODE Bagdogra`, description: area.description },
+    openGraph: { ...OG_IMAGE, url: `/areas/${slug}`, title: `${title} | CODE`, description },
   };
 }
 

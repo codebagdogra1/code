@@ -65,7 +65,7 @@ export async function GET() {
     "## Pages",
     "",
     `- [All courses](${base}/courses): every course with duration, level, syllabus outline and who it is for`,
-    `- [Guides](${base}/guides): DCA vs ADCA, DCA and ADCA course details, which course after Class 10/12, basic computer course for beginners, courses for office and data-entry jobs, best computer courses for the future, choosing an institute, how fees work, courses for shop owners`,
+    `- [Guides](${base}/guides): DCA vs ADCA, DCA and ADCA course details, which course after Class 10/12, basic computer course for beginners, courses for office and data-entry jobs, best computer courses for the future, choosing an institute, how fees work, courses for shop owners, and skill guides for Tally, coding, graphic design, Excel, digital marketing and ChatGPT prompts`,
     `- [Current offers](${base}/offers): limited-period admission offers`,
     `- [Events](${base}/events): demo classes, workshops and student events`,
     `- [Gallery](${base}/gallery): photos of the lab, classes and students`,
