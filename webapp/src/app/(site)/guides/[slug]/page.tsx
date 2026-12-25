@@ -74,14 +74,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       {faq.length > 0 && <JsonLd data={faqSchema(faq)} />}
 
       <article>
-        <header className="s-grid--dark text-white">
+        <header className="s-band text-white">
           <div className="s-container py-14 sm:py-20">
-            <nav aria-label="Breadcrumb" className="s-mono text-xs text-white/60">
+            <nav aria-label="Breadcrumb" className="text-sm text-white/60">
               <Link href="/" className="hover:text-white">Home</Link> / <Link href="/guides" className="hover:text-white">Guides</Link> / <span className="text-white/80">{guide.seoTitle ?? guide.title}</span>
             </nav>
-            <p className="s-eyebrow s-eyebrow--light mt-6">Guide</p>
-            <h1 className="mt-3 max-w-4xl text-3xl leading-tight text-white sm:text-5xl">{guide.title}</h1>
-            <p className="s-mono mt-5 text-xs text-white/60">
+            <h1 className="mt-6 max-w-4xl text-3xl leading-tight text-white sm:text-5xl">{guide.title}</h1>
+            <p className="mt-5 text-sm text-white/60">
               By the trainers at {BUSINESS_NAME} · Published <time dateTime={guide.published}>{formatDate(guide.published)}</time> · Updated{" "}
               <time dateTime={guide.updated}>{formatDate(guide.updated)}</time>
             </p>
@@ -125,7 +124,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             )}
             <div className="s-card p-5">
               <p className="s-eyebrow">Ask a trainer</p>
-              <p className="mt-2 text-sm text-[var(--s-body)]">A real person answers on WhatsApp — about this guide, a course or the fee plan.</p>
+              <p className="mt-2 text-[var(--s-body)]">A real person answers on WhatsApp — about this guide, a course or the fee plan.</p>
               <a href={whatsappLink(guide.seoTitle ?? guide.title)} target="_blank" rel="noopener noreferrer" className="s-btn s-btn--accent s-btn--sm mt-4">
                 Ask on WhatsApp
               </a>
@@ -140,7 +139,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <h2 className="text-2xl">Courses mentioned in this guide</h2>
             <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((r) => (
-                <CourseCard key={r.id} course={r} index={courses.indexOf(r)} />
+                <CourseCard key={r.id} course={r} />
               ))}
             </div>
           </div>
@@ -158,9 +157,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <ul className="mt-5 grid gap-4 md:grid-cols-2">
             {others.map((g) => (
               <li key={g.slug}>
-                <Link href={`/guides/${g.slug}`} className="s-card block p-5 transition-all hover:-translate-y-0.5 hover:shadow-[var(--s-shadow)]">
+                <Link href={`/guides/${g.slug}`} className="s-card block p-5 transition-colors hover:border-[var(--s-ink)]">
                   <span className="font-semibold text-[var(--s-ink)]">{g.title}</span>
-                  <span className="mt-1 block text-xs text-[var(--s-muted)]">Updated {formatDate(g.updated)}</span>
+                  <span className="mt-1 block text-sm text-[var(--s-muted)]">Updated {formatDate(g.updated)}</span>
                 </Link>
               </li>
             ))}

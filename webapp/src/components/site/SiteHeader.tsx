@@ -40,22 +40,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[var(--s-line)] bg-white/90 backdrop-blur">
-        {/* Utility strip: phone + hours. Hidden on small screens where the FAB covers it. */}
-        <div className="hidden bg-[var(--s-ink)] text-[0.78rem] text-white/85 md:block">
-          <div className="s-container flex h-8 items-center justify-between">
-            <p className="s-mono tracking-wide">
-              Bagdogra · Mon–Sat 11:00 AM – 9:00 PM
-            </p>
-            <a
-              href={`tel:${PHONE_TEL}`}
-              className="s-mono tracking-wide hover:text-white"
-            >
-              Call {PHONE_DISPLAY}
-            </a>
-          </div>
-        </div>
-
+      <header className="sticky top-0 z-40 border-b border-[var(--s-line)] bg-white">
         <div className="s-container flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
           <Logo priority />
 
@@ -65,10 +50,10 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`rounded-full px-3.5 py-2 text-sm font-semibold transition-colors ${
+                className={`border-b-2 px-3 py-2 text-base font-semibold transition-colors ${
                   isActive(item.href)
-                    ? "bg-[var(--s-sky)] text-[var(--s-ink)]"
-                    : "text-[var(--s-body)] hover:bg-[var(--s-paper-2)] hover:text-[var(--s-ink)]"
+                    ? "border-[var(--s-accent)] text-[var(--s-ink)]"
+                    : "border-transparent text-[var(--s-body)] hover:text-[var(--s-ink)]"
                 }`}
               >
                 {item.label}
@@ -77,6 +62,9 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <a href={`tel:${PHONE_TEL}`} className="mr-2 hidden whitespace-nowrap font-semibold text-[var(--s-ink)] underline-offset-4 hover:underline xl:block">
+              {PHONE_DISPLAY}
+            </a>
             <a
               href={whatsappLink()}
               target="_blank"
@@ -91,7 +79,7 @@ export function SiteHeader() {
               aria-expanded={open}
               aria-controls="site-mobile-nav"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="grid h-10 w-10 place-items-center rounded-full border border-[var(--s-line-2)] text-[var(--s-ink)] lg:hidden"
+              className="grid h-10 w-10 place-items-center rounded-lg border border-[var(--s-line-2)] text-[var(--s-ink)] lg:hidden"
             >
               <svg
                 width="20"
@@ -114,7 +102,7 @@ export function SiteHeader() {
         </div>
       </header>
 
-      {/* Rendered outside <header>: its backdrop-blur would otherwise trap this fixed overlay. */}
+      {/* Rendered outside <header> so the sticky bar never traps this fixed overlay. */}
       {open && (
         <div
           className="fixed inset-0 z-[55] lg:hidden"
@@ -136,14 +124,14 @@ export function SiteHeader() {
             className="s-drawer-panel absolute inset-y-0 right-0 flex w-[min(20rem,85vw)] flex-col bg-white shadow-2xl"
           >
             <div className="flex h-16 items-center justify-between border-b border-[var(--s-line)] px-4 sm:h-[4.5rem]">
-              <span className="text-sm font-semibold uppercase tracking-wide text-[var(--s-muted)]">
+              <span className="text-sm font-semibold text-[var(--s-muted)]">
                 Menu
               </span>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
-                className="grid h-10 w-10 place-items-center rounded-full border border-[var(--s-line-2)] text-[var(--s-ink)]"
+                className="grid h-10 w-10 place-items-center rounded-lg border border-[var(--s-line-2)] text-[var(--s-ink)]"
               >
                 <svg
                   width="20"

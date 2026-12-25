@@ -98,17 +98,17 @@ export function GoogleBadge({ rating = GOOGLE_RATING, count = GOOGLE_REVIEW_COUN
         target="_blank"
         rel="noopener noreferrer"
         aria-label={label}
-        className={`inline-flex items-center gap-2.5 rounded-full border py-1.5 pl-2 pr-3.5 text-xs font-semibold transition-colors ${
-          dark ? "border-white/20 bg-white/5 text-white hover:bg-white/10" : "border-[var(--s-line)] bg-white text-[var(--s-ink)] hover:border-[var(--s-ink)]"
+        className={`inline-flex items-center gap-2.5 rounded-lg border py-2 pl-2.5 pr-4 text-base font-semibold transition-colors ${
+          dark ? "border-white/30 bg-[var(--s-ink)]/40 text-white hover:bg-[var(--s-ink)]/70" : "border-[var(--s-line)] bg-white text-[var(--s-ink)] hover:border-[var(--s-ink)]"
         } ${className}`}
       >
         <span className="grid h-6 w-6 place-items-center rounded-full bg-white">
           <GoogleG size={14} />
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="text-sm font-bold leading-none">{score}</span>
-          <Stars rating={numeric} size={12} label="" />
-          <span className={dark ? "text-white/70" : "text-[var(--s-muted)]"}>{count} Google reviews</span>
+          <span className="font-bold leading-none">{score}</span>
+          <Stars rating={numeric} size={15} label="" />
+          <span className={dark ? "text-white/85" : "text-[var(--s-muted)]"}>{count} Google reviews</span>
         </span>
       </a>
     );
@@ -121,11 +121,11 @@ export function GoogleBadge({ rating = GOOGLE_RATING, count = GOOGLE_REVIEW_COUN
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className={`group inline-flex max-w-full items-center gap-4 rounded-2xl border border-[var(--s-line)] bg-white text-[var(--s-ink)] shadow-[var(--s-shadow-lg)] transition-transform hover:-translate-y-0.5 ${
+      className={`group inline-flex max-w-full items-center gap-4 rounded-lg border border-[var(--s-line)] bg-white text-[var(--s-ink)] transition-colors hover:border-[var(--s-ink)] ${
         lg ? "px-5 py-4 sm:gap-5 sm:px-6 sm:py-5" : "px-4 py-3"
       } ${className}`}
     >
-      <span className={`grid shrink-0 place-items-center rounded-xl bg-[#f8f9fa] ${lg ? "h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]" : "h-12 w-12"}`}>
+      <span className={`grid shrink-0 place-items-center rounded-lg bg-[#f8f9fa] ${lg ? "h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]" : "h-12 w-12"}`}>
         <GoogleG size={lg ? 40 : 28} />
       </span>
 
@@ -138,7 +138,7 @@ export function GoogleBadge({ rating = GOOGLE_RATING, count = GOOGLE_REVIEW_COUN
           <span className={`s-display font-bold leading-none ${lg ? "text-4xl sm:text-[2.75rem]" : "text-2xl"}`}>{score}</span>
           <Stars rating={numeric} size={lg ? 22 : 16} label="" />
         </span>
-        <span className={`mt-1 block text-[#5f6368] ${lg ? "text-sm" : "text-xs"}`}>
+        <span className={`mt-1 block text-[#5f6368] ${lg ? "text-sm" : "text-sm"}`}>
           Based on <strong className="font-semibold text-[var(--s-ink)]">{count} reviews</strong>
           <span className="ml-1 hidden text-[#1a73e8] group-hover:underline sm:inline">· See reviews on Google</span>
         </span>

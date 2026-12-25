@@ -151,10 +151,12 @@ body {
 
 /* ============================================================================
    THE SITE — public website (scoped to `.site`)
-   The centre's own world: logo navy as ink, bright paper, a single signal-red
-   accent for actions, Space Grotesk display type, and small monospace labels
-   that nod to what the place teaches. Dot-grid grounds instead of stock photos.
-   Light only — a prospective student on a phone in daylight. Scoped so it never
+   Real footage and photos of the centre do the talking; the interface stays
+   quiet around them: white and a pale cool grey, the logo's navy as ink, and
+   one signal orange for the action that matters. The teal comes from the
+   photos (it is the lab wall), never from the interface. Type is Hind
+   Siliguri, drawn for Bengali and Latin together, with Hind for Devanagari.
+   Light only: a prospective student on a phone in daylight. Scoped so it never
    touches the admin Records Office tokens below.
    ========================================================================= */
 .site {
@@ -162,12 +164,12 @@ body {
   --s-ink-2: #1b2a5e;
   --s-ink-3: #2e3f7a;
   --s-body: #3a4157;
-  --s-muted: #68708a;
+  --s-muted: #5c667c;
   --s-paper: #ffffff;
-  --s-paper-2: #f4f6fb;
-  --s-paper-3: #e9edf7;
-  --s-line: #dfe4ee;
-  --s-line-2: #c9d1e2;
+  --s-paper-2: #f0f4f5;
+  --s-paper-3: #dfe7e9;
+  --s-line: #dde4e7;
+  --s-line-2: #c3ced3;
   --s-accent: #d93a14; /* signal red-orange: CTAs, highlights (4.6:1 with white) */
   --s-accent-2: #b52d0c;
   --s-accent-text: #c43110; /* small accent text: 5.1:1 on paper-2, 5.5:1 on white */
@@ -180,8 +182,8 @@ body {
   --s-amber-ink: #8a5a00;
   --s-whatsapp: #25d366;
 
-  --s-radius: 14px;
-  --s-radius-sm: 8px;
+  --s-radius: 8px;
+  --s-radius-sm: 6px;
   --s-shadow: 0 1px 2px rgb(11 20 55 / 0.05), 0 12px 32px -18px rgb(11 20 55 / 0.25);
   --s-shadow-lg: 0 24px 60px -28px rgb(11 20 55 / 0.35);
 
@@ -199,7 +201,7 @@ body {
   --link: var(--s-ink-3);
   --brand: var(--s-ink);
 
-  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-hind-siliguri), var(--font-hind), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   background: var(--s-paper);
   color: var(--s-body);
   font-variant-numeric: tabular-nums;
@@ -212,11 +214,14 @@ body {
   .site h3,
   .site h4 {
     color: var(--s-ink);
-    font-family: var(--font-grotesk), var(--font-inter), system-ui, sans-serif;
-    letter-spacing: -0.02em;
+    font-family: inherit;
+    letter-spacing: -0.018em;
     font-weight: 700;
     text-wrap: balance;
   }
+}
+.site :lang(hi) {
+  font-family: var(--font-hind), var(--font-hind-siliguri), system-ui, sans-serif;
 }
 .site ::selection {
   background: var(--s-ink);
@@ -231,71 +236,104 @@ body {
   outline-offset: 2px;
 }
 
-/* Dot-grid ground: the "graph paper" of a lab notebook. */
-.s-grid {
-  background-color: var(--s-paper-2);
-  background-image: radial-gradient(rgb(11 20 55 / 0.13) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-.s-grid--dark {
+/* Dark band: page headers without a photo, the closing call to action, the footer. */
+.s-band {
   background-color: var(--s-ink);
-  background-image: radial-gradient(rgb(255 255 255 / 0.14) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-/* Fade the grid out towards the bottom so content sections sit cleanly below. */
-.s-grid-fade {
-  position: relative;
-}
-.s-grid-fade::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 7rem;
-  background: linear-gradient(to bottom, transparent, var(--s-paper));
-  pointer-events: none;
 }
 
-/* Small monospace label: "// 02  Courses" */
+/* Small label above a value or a short list. */
 .s-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-mono-code), ui-monospace, monospace;
-  font-size: 0.72rem;
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--s-accent-text);
-}
-.s-eyebrow::before {
-  content: "//";
-  color: var(--s-ink-3);
-  opacity: 0.6;
+  line-height: 1.4;
+  color: var(--s-ink);
 }
 .s-eyebrow--light {
-  color: #ffb39e;
-}
-.s-eyebrow--light::before {
-  color: rgb(255 255 255 / 0.5);
+  color: rgb(255 255 255 / 0.85);
 }
 
-.s-mono {
-  font-family: var(--font-mono-code), ui-monospace, monospace;
-  font-variant-numeric: tabular-nums;
-}
 .s-display {
-  font-family: var(--font-grotesk), var(--font-inter), system-ui, sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.018em;
+}
+
+/* One page margin for everything: header, page headers, sections and footer all
+   start on the same line. It is a slice of the screen on laptops and desktops,
+   and only grows once the content reaches 95rem. */
+.site {
+  --s-gutter: 1rem;
+}
+@media (min-width: 640px) {
+  .site {
+    --s-gutter: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .site {
+    --s-gutter: max(5vw, calc((100vw - 95rem) / 2));
+  }
+}
+
+/* The words half of a PhotoSplit: its outer edge sits on the page margin while
+   the photo beside it runs to the edge of the screen. */
+.s-split-text {
+  padding-inline: var(--s-gutter);
+}
+@media (min-width: 1024px) {
+  .s-split-text {
+    padding-right: clamp(2.5rem, 4vw, 5rem);
+  }
+  .s-split-text--right {
+    padding-left: clamp(2.5rem, 4vw, 5rem);
+    padding-right: var(--s-gutter);
+  }
+}
+
+/* Hero: navy settles over the footage where the words sit. */
+.s-hero-shade {
+  background:
+    linear-gradient(to top, rgb(11 20 55 / 0.94) 0%, rgb(11 20 55 / 0.78) 45%, rgb(11 20 55 / 0.1) 85%);
+}
+@media (min-width: 768px) {
+  .s-hero-shade {
+    background:
+      linear-gradient(to right, rgb(11 20 55 / 0.92) 0%, rgb(11 20 55 / 0.72) 38%, rgb(11 20 55 / 0) 72%),
+      linear-gradient(to top, rgb(11 20 55 / 0.5) 0%, rgb(11 20 55 / 0) 40%);
+  }
+}
+
+/* Photo tiles: caption over a short shade, picture eases in a little on hover. */
+.s-tile__caption {
+  background: linear-gradient(to top, rgb(6 12 34 / 0.85), rgb(6 12 34 / 0.5) 55%, transparent);
+}
+.s-tile img {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .s-tile:hover img {
+    transform: scale(1.03);
+  }
+}
+.site .s-tile:focus-visible {
+  outline-offset: -4px;
+  outline-width: 4px;
+  outline-color: #fff;
+}
+.s-viewer::backdrop {
+  background: var(--s-ink);
+}
+.site .s-viewer :focus-visible {
+  outline-color: #fff;
 }
 
 @layer components {
   .s-container {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+    @apply w-full;
+    padding-inline: var(--s-gutter);
   }
   /* Buttons — navy solid is the default; accent for the one action that matters
      on a page; outline for secondary; white for dark bands. */
   .s-btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[var(--s-ink)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--s-ink-2)] disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--s-ink)] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[var(--s-ink-2)] disabled:pointer-events-none disabled:opacity-50;
   }
   .s-btn--accent {
     @apply bg-[var(--s-accent)] hover:bg-[var(--s-accent-2)];
@@ -310,7 +348,7 @@ body {
     @apply border border-white/30 bg-transparent text-white hover:bg-white/10;
   }
   .s-btn--sm {
-    @apply px-4 py-2 text-[0.8rem];
+    @apply px-4 py-2 text-[0.95rem];
   }
   .s-card {
     @apply rounded-[var(--s-radius)] border border-[var(--s-line)] bg-white;
@@ -319,269 +357,13 @@ body {
     @apply shadow-[var(--s-shadow)];
   }
   .s-chip {
-    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+    @apply inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-sm font-semibold;
   }
   .s-input {
-    @apply w-full rounded-[var(--s-radius-sm)] border border-[var(--s-line-2)] bg-white px-3.5 py-2.5 text-sm text-[var(--s-ink)] outline-none transition-shadow placeholder:text-[var(--s-muted)] focus:border-[var(--s-ink)] focus:ring-2 focus:ring-[var(--s-ink)]/15;
+    @apply w-full rounded-[var(--s-radius-sm)] border border-[var(--s-line-2)] bg-white px-3.5 py-2.5 text-base text-[var(--s-ink)] outline-none transition-shadow placeholder:text-[var(--s-muted)] focus:border-[var(--s-ink)] focus:ring-2 focus:ring-[var(--s-ink)]/15;
   }
   .s-label {
     @apply mb-1.5 block text-sm font-semibold text-[var(--s-ink)];
-  }
-}
-
-/* Marquee strip of course names under the hero. */
-@keyframes s-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-.s-marquee {
-  animation: s-marquee 40s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .s-marquee {
-    animation: none;
-  }
-}
-
-/* ----------------------------------------------------------------------------
-   Moments showcase — photos from the Google Maps listing with a Ken Burns
-   crossfade, polaroid wall, scroll reveals and floating doodles. Every motion
-   here is decorative and switches off under prefers-reduced-motion.
-   ------------------------------------------------------------------------- */
-.s-moments {
-  --m-blob-1: rgb(216 225 255 / 0.9);
-  --m-blob-2: rgb(217 245 230 / 0.9);
-  --m-blob-3: rgb(255 241 214 / 0.95);
-  --m-blob-4: rgb(253 234 228 / 0.9);
-}
-.s-moments__blob {
-  position: absolute;
-  border-radius: 999px;
-  filter: blur(60px);
-  pointer-events: none;
-  animation: s-blob-drift 18s ease-in-out infinite alternate;
-}
-
-/* Scroll reveal (staggered via --d). */
-.s-reveal {
-  opacity: 0;
-  transform: translateY(22px) scale(0.985);
-  transition:
-    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: var(--d, 0ms);
-}
-.s-reveal.is-in {
-  opacity: 1;
-  transform: none;
-}
-
-/* Stage: stacked slides, only the active one is visible and slowly zooms. */
-.s-stage__slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transform: scale(1.04);
-  transition:
-    opacity 1.1s ease,
-    transform 1.1s ease;
-  will-change: opacity, transform;
-}
-.s-stage__slide.is-active {
-  opacity: 1;
-  transform: none;
-  z-index: 1;
-}
-.s-stage__slide.is-active img {
-  animation: s-kenburns 7s ease-out forwards;
-}
-.s-stage__caption {
-  transform: translateY(12px);
-  opacity: 0;
-  transition:
-    opacity 0.6s ease 0.35s,
-    transform 0.6s ease 0.35s;
-}
-.s-stage__slide.is-active .s-stage__caption {
-  transform: none;
-  opacity: 1;
-}
-.s-stage__bar {
-  transform-origin: left;
-  transform: scaleX(0);
-}
-.s-stage__bar.is-running {
-  animation: s-progress var(--interval, 5000ms) linear forwards;
-}
-
-/* Polaroids: tilted prints that straighten and lift on hover. */
-.s-polaroid {
-  transform: rotate(var(--r, 0deg));
-  transition:
-    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 0.45s ease;
-}
-.s-polaroid:hover,
-.s-polaroid:focus-visible,
-.s-polaroid.is-active {
-  transform: rotate(0deg) translateY(-6px) scale(1.04);
-  box-shadow: var(--s-shadow-lg);
-  z-index: 2;
-}
-
-/* Doodles: hand-placed icons that float, twinkle and wobble. */
-.s-doodle {
-  position: absolute;
-  pointer-events: none;
-  color: var(--c, var(--s-accent));
-  animation: s-float var(--t, 6s) ease-in-out infinite;
-  animation-delay: var(--delay, 0s);
-}
-.s-doodle--twinkle {
-  animation: s-twinkle var(--t, 3s) ease-in-out infinite;
-  animation-delay: var(--delay, 0s);
-}
-.s-doodle--wobble {
-  animation: s-wobble var(--t, 5s) ease-in-out infinite;
-  animation-delay: var(--delay, 0s);
-}
-.s-doodle--orbit {
-  animation: s-orbit var(--t, 14s) linear infinite;
-  animation-delay: var(--delay, 0s);
-}
-
-@keyframes s-float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--rot, 0deg));
-  }
-  50% {
-    transform: translateY(-14px) rotate(calc(var(--rot, 0deg) + 6deg));
-  }
-}
-@keyframes s-twinkle {
-  0%,
-  100% {
-    transform: scale(0.75) rotate(0deg);
-    opacity: 0.45;
-  }
-  50% {
-    transform: scale(1.15) rotate(20deg);
-    opacity: 1;
-  }
-}
-@keyframes s-wobble {
-  0%,
-  100% {
-    transform: rotate(-8deg);
-  }
-  50% {
-    transform: rotate(8deg) translateY(-4px);
-  }
-}
-@keyframes s-orbit {
-  from {
-    transform: rotate(0deg) translateX(18px) rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg) translateX(18px) rotate(-360deg);
-  }
-}
-@keyframes s-blob-drift {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-  to {
-    transform: translate(40px, -30px) scale(1.15);
-  }
-}
-@keyframes s-kenburns {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.08);
-  }
-}
-@keyframes s-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .s-reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .s-stage__slide,
-  .s-stage__caption,
-  .s-polaroid {
-    transition: none;
-  }
-  .s-stage__slide.is-active img,
-  .s-stage__bar.is-running,
-  .s-doodle,
-  .s-doodle--twinkle,
-  .s-doodle--wobble,
-  .s-doodle--orbit,
-  .s-moments__blob {
-    animation: none;
-  }
-}
-
-/* Collage prints pop in on load (staggered by --delay). */
-.s-collage-item {
-  animation: s-pop-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: var(--delay, 0ms);
-}
-@keyframes s-pop-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.92) rotate(var(--r, 0deg));
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1) rotate(var(--r, 0deg));
-  }
-}
-
-/* Sliding film strip of prints. */
-.s-photo-marquee {
-  overflow: hidden;
-  padding: 1.25rem 0;
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-.s-photo-marquee__track {
-  display: flex;
-  gap: 1.25rem;
-  width: max-content;
-  padding: 0 0.625rem;
-  animation: s-marquee 55s linear infinite;
-}
-.s-photo-marquee:hover .s-photo-marquee__track {
-  animation-play-state: paused;
-}
-@media (prefers-reduced-motion: reduce) {
-  .s-collage-item {
-    animation: none;
-  }
-  .s-photo-marquee {
-    overflow-x: auto;
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-  .s-photo-marquee__track {
-    animation: none;
   }
 }
 

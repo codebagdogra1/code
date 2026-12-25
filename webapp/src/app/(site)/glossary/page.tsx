@@ -27,15 +27,14 @@ export default function GlossaryPage() {
       <JsonLd data={webPageSchema({ path: "/glossary", name: "Computer course glossary", description: DESCRIPTION, dateModified: GLOSSARY_UPDATED })} />
       <JsonLd data={definedTermSetSchema(terms.map((t) => ({ id: termId(t.term), term: t.term, aka: t.aka, definition: t.definition })))} />
 
-      <section className="s-grid s-grid-fade">
+      <section className="bg-[var(--s-paper-2)]">
         <div className="s-container py-14 sm:py-20">
-          <nav aria-label="Breadcrumb" className="s-mono text-xs text-[var(--s-muted)]">
+          <nav aria-label="Breadcrumb" className="text-sm text-[var(--s-muted)]">
             <Link href="/" className="hover:text-[var(--s-ink)]">Home</Link> / <Link href="/guides" className="hover:text-[var(--s-ink)]">Guides</Link> / <span>Glossary</span>
           </nav>
           <div className="mt-6">
             <SectionHeading
               as="h1"
-              eyebrow="Glossary"
               title="Computer course terms, explained in one sentence"
               lead={`What CCA, DCA, ADCA and the other names on our course list actually mean, and which course teaches each one. ${terms.length} terms · updated ${formatDate(GLOSSARY_UPDATED)}.`}
             />
@@ -62,7 +61,7 @@ export default function GlossaryPage() {
                 <div key={t.term} id={termId(t.term)} className="grid scroll-mt-28 gap-3 py-7 md:grid-cols-[16rem_1fr]">
                   <dt>
                     <h2 className="text-xl text-[var(--s-ink)]">{t.term}</h2>
-                    {t.aka && t.aka.length > 0 && <p className="mt-1 text-xs text-[var(--s-muted)]">Also: {t.aka.join(" · ")}</p>}
+                    {t.aka && t.aka.length > 0 && <p className="mt-1 text-sm text-[var(--s-muted)]">Also: {t.aka.join(" · ")}</p>}
                   </dt>
                   <dd className="max-w-3xl">
                     <p className="leading-relaxed text-[var(--s-body)]">{t.definition}</p>
@@ -86,7 +85,7 @@ export default function GlossaryPage() {
         </div>
       </section>
 
-      <section className="s-grid--dark text-white">
+      <section className="s-band text-white">
         <div className="s-container flex flex-col items-start gap-6 py-14 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-3xl text-white">A term we have not explained?</h2>

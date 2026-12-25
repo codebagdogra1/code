@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PhotoSplit } from "@/components/site/PhotoSplit";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { JsonLd } from "@/components/JsonLd";
 import { getCourses } from "@/lib/content";
 import { GLOSSARY, GUIDES, formatDate, guideContext } from "@/lib/guides";
+import { PHOTO } from "@/lib/maps-photos";
 import { OG_IMAGE, absoluteUrl, breadcrumbSchema, webPageSchema } from "@/lib/seo";
 import { whatsappLink } from "@/lib/site";
 
@@ -37,24 +39,17 @@ export default async function GuidesPage() {
         }}
       />
 
-      <section className="s-grid s-grid-fade">
-        <div className="s-container py-14 sm:py-20">
-          <SectionHeading
-            as="h1"
-            eyebrow="Guides"
-            title="Read this before you choose a course"
-            lead="Short, honest answers to the questions students and parents in Bagdogra and Siliguri ask before joining — written by the people who teach the courses, and updated when the courses change."
-          />
-        </div>
-      </section>
+      <PhotoSplit photo={PHOTO.presentation} priority>
+        <SectionHeading as="h1" title="Read this before you choose a course" lead="Short, honest answers to the questions students and parents in Bagdogra and Siliguri ask before joining — written by the people who teach the courses, and updated when the courses change." />
+      </PhotoSplit>
 
       <section>
-        <div className="s-container grid gap-5 pb-16 md:grid-cols-2">
-          {GUIDES.map((g, i) => (
-            <Link key={g.slug} href={`/guides/${g.slug}`} className="s-card group flex h-full flex-col p-6 transition-all hover:-translate-y-1 hover:shadow-[var(--s-shadow)]">
-              <span className="s-mono text-xs text-[var(--s-muted)]">{String(i + 1).padStart(2, "0")} · Updated {formatDate(g.updated)}</span>
+        <div className="s-container grid gap-5 py-16 md:grid-cols-2">
+          {GUIDES.map((g) => (
+            <Link key={g.slug} href={`/guides/${g.slug}`} className="s-card group flex h-full flex-col p-6 transition-colors hover:border-[var(--s-ink)]">
+              <span className="text-sm text-[var(--s-muted)]">Updated {formatDate(g.updated)}</span>
               <h2 className="mt-3 text-xl leading-snug group-hover:text-[var(--s-accent)]">{g.title}</h2>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--s-body)]">{g.tldr(ctx).split(". ").slice(0, 2).join(". ")}.</p>
+              <p className="mt-3 flex-1 leading-relaxed text-[var(--s-body)]">{g.tldr(ctx).split(". ").slice(0, 2).join(". ")}.</p>
               <span className="mt-5 text-sm font-semibold text-[var(--s-ink)]">Read the guide →</span>
             </Link>
           ))}
@@ -64,7 +59,7 @@ export default async function GuidesPage() {
       <section className="bg-[var(--s-paper-2)]">
         <div className="s-container grid gap-8 py-14 sm:py-20 lg:grid-cols-[1fr_1fr]">
           <div>
-            <SectionHeading eyebrow="Glossary" title="What the course names mean" lead={`${GLOSSARY.length} terms — CCA, DCA, ADCA, HTML, Shopify, Meta Ads, prompt engineering and more — each in one sentence, each linked to the course that teaches it.`} />
+            <SectionHeading title="What the course names mean" lead={`${GLOSSARY.length} terms — CCA, DCA, ADCA, HTML, Shopify, Meta Ads, prompt engineering and more — each in one sentence, each linked to the course that teaches it.`} />
             <Link href="/glossary" className="s-btn mt-6">
               Open the glossary
             </Link>
@@ -81,7 +76,7 @@ export default async function GuidesPage() {
         </div>
       </section>
 
-      <section className="s-grid--dark text-white">
+      <section className="s-band text-white">
         <div className="s-container flex flex-col items-start gap-6 py-14 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-3xl text-white">Still deciding?</h2>

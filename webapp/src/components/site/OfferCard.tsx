@@ -18,9 +18,9 @@ export function OfferCard({ offer, featured = false }: { offer: PublicOffer; fea
           <span className="s-chip w-fit bg-[var(--s-accent)] text-white">{offer.highlight}</span>
         )}
         <h3 className="mt-3 text-xl">{offer.title}</h3>
-        <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[var(--s-body)]">{offer.description}</p>
+        <p className="mt-2 whitespace-pre-line leading-relaxed text-[var(--s-body)]">{offer.description}</p>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--s-line)] pt-4">
-          <p className="s-mono text-xs text-[var(--s-muted)]">
+          <p className="text-sm text-[var(--s-muted)]">
             {offer.validUntil ? `Valid till ${formatLongDate(offer.validUntil)}` : "Limited period offer"}
           </p>
           <a

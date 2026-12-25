@@ -36,7 +36,7 @@ export function ContactForm({ courses, defaultCourse }: { courses: string[]; def
   }
 
   return (
-    <form onSubmit={handleSubmit} className="s-card s-card--lift p-6 sm:p-8">
+    <form onSubmit={handleSubmit} className="s-card s-card--lift h-fit p-6 sm:p-8">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="s-label">
@@ -54,7 +54,7 @@ export function ContactForm({ courses, defaultCourse }: { courses: string[]; def
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="email" className="s-label">
-            Email <span className="text-xs font-normal text-[var(--s-muted)]">(optional)</span>
+            Email <span className="text-sm font-normal text-[var(--s-muted)]">(optional)</span>
           </label>
           <input id="email" name="email" type="email" maxLength={255} className="s-input" placeholder="you@example.com" autoComplete="email" />
         </div>
@@ -105,7 +105,7 @@ export function ContactForm({ courses, defaultCourse }: { courses: string[]; def
       <button type="submit" disabled={status.type === "loading"} className="s-btn s-btn--accent mt-6 w-full sm:w-auto">
         {status.type === "loading" ? "Sending…" : "Send enquiry"}
       </button>
-      <p className="mt-3 text-xs text-[var(--s-muted)]">We reply by phone or WhatsApp during centre hours, Mon–Sat 11 AM – 9 PM.</p>
+      <p className="mt-3 text-sm text-[var(--s-muted)]">We reply by phone or WhatsApp during centre hours, Mon–Sat 11 AM – 9 PM.</p>
     </form>
   );
 }

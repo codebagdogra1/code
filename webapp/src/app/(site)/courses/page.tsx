@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { CourseCard } from "@/components/site/CourseCard";
-import { PhotoMarquee } from "@/components/site/PhotoMarquee";
+import { CourseRows } from "@/components/site/CourseRows";
+import { PhotoStrip } from "@/components/site/PhotoStrip";
+import { PhotoSplit } from "@/components/site/PhotoSplit";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { JsonLd } from "@/components/JsonLd";
 import { getCourses } from "@/lib/content";
+import { PHOTO, TRACK_PHOTO, VIDEO } from "@/lib/maps-photos";
 import { OG_IMAGE, breadcrumbSchema, courseListSchema } from "@/lib/seo";
 import { PHONE_DISPLAY, whatsappLink } from "@/lib/site";
 
@@ -33,42 +36,38 @@ export default async function CoursesPage() {
         />
       )}
 
-      <section className="s-grid s-grid-fade">
-        <div className="s-container py-14 sm:py-20">
-          <SectionHeading
-            as="h1"
-            eyebrow="Courses"
-            title="Every course in one place"
-            lead="Pick a track, compare durations and read the syllabus. Ask at the desk or on WhatsApp for the current fee and batch."
-          />
-          {tracks.length > 1 && (
-            <div className="mt-6 flex flex-wrap gap-2">
-              {tracks.map((t) => (
-                <a key={t} href={`#${t.toLowerCase().replace(/\s+/g, "-")}`} className="s-chip border border-[var(--s-line-2)] bg-white text-[var(--s-ink)] hover:border-[var(--s-ink)]">
-                  {t}
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
+      <PhotoSplit photo={PHOTO.labBatch} priority>
+        <SectionHeading as="h1" title="Every course in one place" lead="Pick a track, compare durations and read the syllabus. Ask at the desk or on WhatsApp for the current fee and batch." />
+        {tracks.length > 1 && (
+          <div className="mt-7 flex flex-wrap gap-2">
+            {tracks.map((t) => (
+              <a key={t} href={`#${t.toLowerCase().replace(/\s+/g, "-")}`} className="s-chip border border-[var(--s-line-2)] bg-white text-[var(--s-ink)] hover:border-[var(--s-ink)]">
+                {t}
+              </a>
+            ))}
+          </div>
+        )}
+      </PhotoSplit>
 
       <section>
-        <div className="s-container pb-16">
+        <div className="s-container pb-4 pt-16">
           {courses.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-[var(--s-line-2)] p-10 text-center text-[var(--s-muted)]">
+            <p className="rounded-lg border border-dashed border-[var(--s-line-2)] p-10 text-center text-[var(--s-muted)]">
               The course list is temporarily unavailable. Call {PHONE_DISPLAY} for the current catalogue.
             </p>
           ) : (
             tracks.map((track) => {
               const list = courses.filter((c) => c.content.track === track);
               return (
-                <div key={track} id={track.toLowerCase().replace(/\s+/g, "-")} className="scroll-mt-28 py-8 first:pt-0">
-                  <h2 className="text-2xl">{track}</h2>
-                  <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    {list.map((c) => (
-                      <CourseCard key={c.id} course={c} index={courses.indexOf(c)} />
-                    ))}
+                <div key={track} id={track.toLowerCase().replace(/\s+/g, "-")} className="grid scroll-mt-20 gap-6 border-t border-[var(--s-line-2)] py-10 first:border-0 first:pt-0 lg:grid-cols-[22rem_1fr] lg:gap-12">
+                  <div>
+                    <Image src={TRACK_PHOTO[track].src} alt={TRACK_PHOTO[track].alt} width={TRACK_PHOTO[track].width} height={TRACK_PHOTO[track].height} sizes="(max-width: 1024px) 100vw, 22rem" className="aspect-[16/9] w-full rounded-lg object-cover lg:aspect-[4/3]" />
+                  </div>
+                  <div>
+                    <h2 className="text-3xl">{track}</h2>
+                    <div className="mt-2">
+                      <CourseRows courses={list} detailed />
+                    </div>
                   </div>
                 </div>
               );
@@ -77,16 +76,16 @@ export default async function CoursesPage() {
         </div>
       </section>
 
-      <PhotoMarquee eyebrow="Life at CODE" title="Every course is taught at a computer, with the batch around you." start={1} />
+      <PhotoStrip title="Every course is taught at a computer, with the batch around you." photos={[VIDEO.typing, PHOTO.frontSteps, VIDEO.coding, PHOTO.celebration]} />
 
       {courses.length > 0 && (
         <section className="bg-white">
           <div className="s-container py-14 sm:py-20">
-            <SectionHeading eyebrow="Overview" title="Compare at a glance" />
+            <SectionHeading title="Compare at a glance" />
             <div className="s-card mt-8 overflow-x-auto">
               <table className="w-full min-w-[40rem] text-sm">
                 <thead>
-                  <tr className="border-b border-[var(--s-line)] text-left text-xs uppercase tracking-wide text-[var(--s-muted)]">
+                  <tr className="border-b border-[var(--s-line)] text-left text-sm text-[var(--s-muted)]">
                     <th className="px-5 py-3 font-semibold">Course</th>
                     <th className="px-5 py-3 font-semibold">Track</th>
                     <th className="px-5 py-3 font-semibold">Level</th>

@@ -51,9 +51,9 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
       {faq.length > 0 && <JsonLd data={faqSchema(faq)} />}
 
       <article>
-        <header className="s-grid--dark text-white">
+        <header className="s-band text-white">
           <div className="s-container py-14 sm:py-20">
-            <nav aria-label="Breadcrumb" className="s-mono text-xs text-white/60">
+            <nav aria-label="Breadcrumb" className="text-sm text-white/60">
               <Link href="/" className="hover:text-white">Home</Link> / <Link href="/areas" className="hover:text-white">Areas</Link> / <span className="text-white/80">{area.name}</span>
             </nav>
             <p className="s-eyebrow s-eyebrow--light mt-6">{area.distance} from the centre</p>
@@ -62,7 +62,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
               CCA, DCA, ADCA, web design, ecommerce, digital marketing and AI — taught in person at CODE, Lokenath Nagar Road, Bagdogra.
               {area.aka?.length ? ` Also written ${area.aka.join(", ")}.` : ""}
             </p>
-            <p className="s-mono mt-5 text-xs text-white/60">
+            <p className="mt-5 text-sm text-white/60">
               Updated <time dateTime={area.updated}>{formatDate(area.updated)}</time>
             </p>
           </div>
@@ -72,10 +72,10 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
           <div className="s-container py-10 sm:py-12">
             <p className="s-eyebrow">The short answer</p>
             <p className="mt-4 max-w-3xl text-lg leading-relaxed text-[var(--s-ink)]">{tldr}</p>
-            <p lang="bn" className="mt-5 max-w-3xl text-sm leading-relaxed text-[var(--s-body)]">
+            <p lang="bn" className="mt-5 max-w-3xl leading-relaxed text-[var(--s-body)]">
               {area.nameBn} থেকে ছাত্রছাত্রীদের জন্য কম্পিউটার কোর্স — CCA, DCA, ADCA, ওয়েব ডিজাইন, ই-কমার্স, ডিজিটাল মার্কেটিং ও AI, বাগডোগরার CODE সেন্টারে। ক্লাস বাংলা, হিন্দি বা ইংরেজিতে; মাসিক ফি প্ল্যান আছে।
             </p>
-            <p lang="hi" className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--s-body)]">
+            <p lang="hi" className="mt-2 max-w-3xl leading-relaxed text-[var(--s-body)]">
               {area.nameHi} के छात्रों के लिए कंप्यूटर कोर्स — CCA, DCA, ADCA, वेब डिज़ाइन, ई-कॉमर्स, डिजिटल मार्केटिंग और AI, बागडोगरा के CODE सेंटर में। क्लास बांग्ला, हिंदी या अंग्रेज़ी में; मासिक फीस प्लान उपलब्ध।
             </p>
           </div>
@@ -91,19 +91,19 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
               <p className="s-eyebrow">Getting here from {area.name}</p>
               <dl className="mt-3 space-y-3 text-sm">
                 <div>
-                  <dt className="text-xs uppercase tracking-wide text-[var(--s-muted)]">Distance</dt>
+                  <dt className="text-sm text-[var(--s-muted)]">Distance</dt>
                   <dd className="font-semibold text-[var(--s-ink)]">{area.distance}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs uppercase tracking-wide text-[var(--s-muted)]">Travel time</dt>
+                  <dt className="text-sm text-[var(--s-muted)]">Travel time</dt>
                   <dd className="font-semibold text-[var(--s-ink)]">{area.travel}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs uppercase tracking-wide text-[var(--s-muted)]">Route</dt>
+                  <dt className="text-sm text-[var(--s-muted)]">Route</dt>
                   <dd className="text-[var(--s-body)]">{area.route}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs uppercase tracking-wide text-[var(--s-muted)]">Address</dt>
+                  <dt className="text-sm text-[var(--s-muted)]">Address</dt>
                   <dd>
                     <address className="not-italic text-[var(--s-body)]">
                       {ADDRESS_LINES.map((l) => (
@@ -113,14 +113,14 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs uppercase tracking-wide text-[var(--s-muted)]">Hours</dt>
+                  <dt className="text-sm text-[var(--s-muted)]">Hours</dt>
                   <dd className="text-[var(--s-body)]">
                     {HOURS}
                     <span className="block text-[var(--s-muted)]">{HOURS_CLOSED}</span>
                   </dd>
                 </div>
               </dl>
-              <p className="mt-3 text-xs text-[var(--s-muted)]">Distances are straight-line and rounded; travel times are typical, not promised.</p>
+              <p className="mt-3 text-sm text-[var(--s-muted)]">Distances are straight-line and rounded; travel times are typical, not promised.</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="s-btn s-btn--outline s-btn--sm">
                   Directions
@@ -155,7 +155,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
 
             <div className="s-card p-5">
               <p className="s-eyebrow">Ask about a batch</p>
-              <p className="mt-2 text-sm text-[var(--s-body)]">Say where you are coming from and your free hours; a trainer replies on WhatsApp with a batch that has a seat.</p>
+              <p className="mt-2 text-[var(--s-body)]">Say where you are coming from and your free hours; a trainer replies on WhatsApp with a batch that has a seat.</p>
               <a href={whatsappLink(`a course — I'm from ${area.name}`)} target="_blank" rel="noopener noreferrer" className="s-btn s-btn--accent s-btn--sm mt-4">
                 Ask on WhatsApp
               </a>
@@ -178,7 +178,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
             </div>
             <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {picks.map((c) => (
-                <CourseCard key={c.id} course={c} index={courses.indexOf(c)} />
+                <CourseCard key={c.id} course={c} />
               ))}
             </div>
           </div>
@@ -197,7 +197,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-[var(--s-body)]">
+          <p className="mt-6 text-[var(--s-body)]">
             Every page above describes the same single centre in Bagdogra — <Link href="/contact" className="font-semibold text-[var(--s-ink)] underline decoration-[var(--s-accent)] decoration-2 underline-offset-4">contact and directions</Link>.
           </p>
         </div>

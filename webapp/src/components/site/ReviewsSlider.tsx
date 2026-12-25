@@ -7,7 +7,7 @@ import { GoogleG, Stars } from "@/components/site/GoogleBadge";
 const AUTOPLAY_MS = 5000;
 const CLAMP_CHARS = 220;
 const GAP = 16;
-const CONTAINER_MAX = 1152; // matches .s-container (max-w-6xl)
+const CONTAINER_MAX = 1520; // matches --s-gutter in globals.css (95rem)
 const SWIPE_PX = 40;
 const MAX_DOTS = 8;
 // Cards rendered either side of the focused one; the rest are empty spacers.
@@ -52,7 +52,7 @@ export function ReviewsSlider({ reviews }: { reviews: GoogleReview[] }) {
     if (!el) return;
     const measure = () => {
       const w = el.clientWidth;
-      const pad = w >= 640 ? 24 : 16;
+      const pad = w >= 1024 ? w * 0.05 : w >= 640 ? 24 : 16;
       const inner = Math.min(w - pad * 2, CONTAINER_MAX);
       const cardW = w < 640 ? Math.round(inner * 0.86) : w < 1024 ? Math.floor((inner - GAP) / 1.8) : Math.floor((inner - GAP * 2) / 3);
       setLayout({ cardW, viewW: w });
@@ -300,7 +300,7 @@ function ReviewCard({ review, index, total, focused, reduced }: { review: Google
           <GoogleG size={18} />
         </a>
       </div>
-      <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-[var(--s-body)]">
+      <blockquote className="mt-4 flex-1 text-base leading-relaxed text-[var(--s-body)]">
         {text}
         {long && (
           <button
@@ -327,7 +327,7 @@ function ReviewCard({ review, index, total, focused, reduced }: { review: Google
           ) : (
             <span className="block truncate text-sm font-semibold text-[var(--s-ink)]">{review.author}</span>
           )}
-          <span className="block text-xs text-[var(--s-muted)]">{review.when ? `${review.when} · ` : ""}Google review</span>
+          <span className="block text-sm text-[var(--s-muted)]">{review.when ? `${review.when} · ` : ""}Google review</span>
         </span>
       </figcaption>
     </figure>

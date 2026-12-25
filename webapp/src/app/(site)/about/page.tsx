@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { GoogleReviews } from "@/components/site/GoogleReviews";
 import { MediaImage } from "@/components/site/MediaImage";
-import { PhotoCollage } from "@/components/site/PhotoCollage";
-import { PhotoMarquee } from "@/components/site/PhotoMarquee";
+import { PhotoStrip } from "@/components/site/PhotoStrip";
+import { PhotoSplit } from "@/components/site/PhotoSplit";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { JsonLd } from "@/components/JsonLd";
 import { getGallery } from "@/lib/content";
+import { PHOTO, VIDEO } from "@/lib/maps-photos";
 import { OG_IMAGE, breadcrumbSchema, organizationId, siteUrl } from "@/lib/seo";
 import { whatsappLink } from "@/lib/site";
 
@@ -34,19 +36,12 @@ export default async function AboutPage() {
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "AboutPage", url: `${siteUrl()}/about`, about: { "@id": organizationId() } }} />
 
-      <section className="s-grid s-grid-fade">
-        <div className="s-container py-14 sm:py-20">
-          <SectionHeading
-            as="h1"
-            eyebrow="About"
-            title="A computer centre for Bagdogra, run by people who teach"
-            lead="CODE — Computer & Digital Excellence — is an independent training centre in Bagdogra, Siliguri. We teach the computer and digital skills people here need: for school and college, for office jobs, for running a shop online, and for building a career in web, ecommerce, marketing or AI."
-          />
-        </div>
-      </section>
+      <PhotoSplit photo={PHOTO.frontSteps} priority>
+        <SectionHeading as="h1" title="A computer centre for Bagdogra, run by people who teach" lead="CODE — Computer & Digital Excellence — is an independent training centre in Bagdogra, Siliguri. We teach the computer and digital skills people here need: for school and college, for office jobs, for running a shop online, and for building a career in web, ecommerce, marketing or AI." />
+      </PhotoSplit>
 
       <section>
-        <div className="s-container grid gap-10 pb-16 lg:grid-cols-[1fr_1fr]">
+        <div className="s-container grid gap-10 py-16 lg:grid-cols-[1fr_1fr]">
           <div className="space-y-5 text-[var(--s-body)]">
             <p className="text-lg leading-relaxed text-[var(--s-ink)]">
               Most of our students have never sat a formal computer class before. Many are school students; some are parents; many are
@@ -76,38 +71,37 @@ export default async function AboutPage() {
             </div>
           </div>
 
-          {photos.length > 0 ? (
-            <div className="grid grid-cols-2 gap-3">
-              {photos.map((p, i) => (
-                <MediaImage key={p.id} media={p} sizes="(max-width: 1024px) 50vw, 25vw" className={`w-full rounded-xl object-cover ${i === 0 ? "col-span-2 aspect-[16/9]" : "aspect-square"}`} />
-              ))}
-            </div>
-          ) : (
-            <PhotoCollage variant="grid" start={1} className="self-start" />
-          )}
+          <div className="grid grid-cols-2 gap-2 self-start">
+            {photos.length > 0
+              ? photos.map((p, i) => (
+                  <MediaImage key={p.id} media={p} sizes="(max-width: 1024px) 50vw, 25vw" className={`w-full rounded-lg object-cover ${i === 0 ? "col-span-2 aspect-[16/9]" : "aspect-square"}`} />
+                ))
+              : [PHOTO.trainerClass, PHOTO.alumniAward, PHOTO.workstations].map((p, i) => (
+                  <Image key={p.src} src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="(max-width: 1024px) 100vw, 47rem" className={`w-full rounded-lg object-cover ${i === 0 ? "col-span-2 aspect-[4/3]" : "aspect-[4/3]"}`} />
+                ))}
+          </div>
         </div>
       </section>
 
       <section className="bg-[var(--s-paper-2)]">
           <div className="s-container py-14 sm:py-20">
-            <SectionHeading eyebrow="How we work" title="What you can expect" />
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {VALUES.map((v, i) => (
-                <div key={v.title} className="s-card p-5">
-                  <span className="s-mono text-xs text-[var(--s-accent)]">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-2 text-lg">{v.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--s-body)]">{v.text}</p>
+            <SectionHeading title="What you can expect" />
+            <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {VALUES.map((v) => (
+                <div key={v.title}>
+                  <h3 className="text-lg">{v.title}</h3>
+                  <p className="mt-2 leading-relaxed text-[var(--s-body)]">{v.text}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-      <PhotoMarquee eyebrow="Life at CODE" title="The people behind the reviews" start={2} className="bg-white" />
+      <PhotoStrip title="Life at the centre, as students and trainers post it" photos={[PHOTO.celebration, VIDEO.typing, PHOTO.labBatch, PHOTO.cakeCutting]} />
 
       <section id="reviews">
         <div className="s-container pt-14 sm:pt-20">
-          <SectionHeading eyebrow="Reviews" title="In students' words" align="center" />
+          <SectionHeading title="In students' words" align="center" />
         </div>
         <div className="pb-14 sm:pb-20">
           <GoogleReviews />

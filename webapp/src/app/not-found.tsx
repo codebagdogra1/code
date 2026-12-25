@@ -11,10 +11,9 @@ export default function NotFound() {
   return (
     <div className="site flex min-h-screen flex-col">
       <SiteHeader />
-      <main className="s-grid flex flex-1 items-center">
+      <main className="bg-[var(--s-paper-2)] flex flex-1 items-center">
         <div className="s-container py-20 text-center">
-          <p className="s-eyebrow justify-center">404</p>
-          <h1 className="mt-3 text-4xl sm:text-5xl">That page isn&apos;t here.</h1>
+          <h1 className="text-4xl sm:text-5xl">That page isn&apos;t here.</h1>
           <p className="mx-auto mt-4 max-w-md text-[var(--s-body)]">
             The link may be old. Everything about the centre is a click away below.
           </p>

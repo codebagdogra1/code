@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Archivo, Space_Grotesk } from "next/font/google";
+import { Archivo, Hind, Hind_Siliguri, Inter, JetBrains_Mono } from "next/font/google";
 import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
@@ -7,27 +7,28 @@ import "./globals.css";
 // Records Office (`.ro` world) and the receipts all hang off this <html>/<body>;
 // each world scopes its own tokens in globals.css so they never bleed.
 
-// Inter — body text for the public site and the base UI typeface.
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-
-// Space Grotesk — the public site's display face: geometric, slightly technical,
-// fits a computer centre without reading as a generic SaaS landing page.
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-grotesk",
+// Hind Siliguri — the public site's voice. Drawn for Bengali and Latin as one
+// family, and named after the city next door.
+const hindSiliguri = Hind_Siliguri({
+  variable: "--font-hind-siliguri",
   subsets: ["latin"],
+  weight: ["400", "600", "700"],
   display: "swap",
 });
+
+// Hind — the matching Devanagari, for the Hindi paragraphs. Fetched only on
+// pages that contain Hindi.
+const hind = Hind({ variable: "--font-hind", subsets: ["devanagari"], weight: ["400", "600", "700"], display: "swap", preload: false });
+
+// The faces below belong to the admin area and receipts. They are not preloaded,
+// so public visitors never download them.
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap", preload: false });
 
 // Archivo — the admin Records Office voice (label plates, headings, body).
-const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], display: "swap" });
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], display: "swap", preload: false });
 
-// JetBrains Mono — rupee figures and receipt numbers in admin; small technical
-// labels ("// 01 courses") on the public site.
-const jetBrainsMono = JetBrains_Mono({
-  variable: "--font-mono-code",
-  subsets: ["latin"],
-  display: "swap",
-});
+// JetBrains Mono — rupee figures and receipt numbers in admin.
+const jetBrainsMono = JetBrains_Mono({ variable: "--font-mono-code", subsets: ["latin"], display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -61,7 +62,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en-IN"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${archivo.variable} ${jetBrainsMono.variable} h-full antialiased`}
+      className={`${hindSiliguri.variable} ${hind.variable} ${inter.variable} ${archivo.variable} ${jetBrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

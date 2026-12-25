@@ -32,11 +32,10 @@ export default function AreasPage() {
         }}
       />
 
-      <section className="s-grid s-grid-fade">
+      <section className="bg-[var(--s-paper-2)]">
         <div className="s-container py-14 sm:py-20">
           <SectionHeading
             as="h1"
-            eyebrow="Areas"
             title="Computer courses near you"
             lead="CODE has one centre, on Lokenath Nagar Road in Bagdogra. Students come from across Bagdogra and the Siliguri side; pick your area for the distance, the road in, who usually joins from there and which batch time fits."
           />
@@ -49,17 +48,17 @@ export default function AreasPage() {
       <section>
         <div className="s-container grid gap-5 pb-16 sm:grid-cols-2 lg:grid-cols-3">
           {AREAS.map((a) => (
-            <Link key={a.slug} href={`/areas/${a.slug}`} className="s-card group flex h-full flex-col p-6 transition-all hover:-translate-y-1 hover:shadow-[var(--s-shadow)]">
-              <span className="s-mono text-xs text-[var(--s-muted)]">{a.distance}</span>
+            <Link key={a.slug} href={`/areas/${a.slug}`} className="s-card group flex h-full flex-col p-6 transition-colors hover:border-[var(--s-ink)]">
+              <span className="text-sm text-[var(--s-muted)]">{a.distance}</span>
               <h2 className="mt-3 text-xl leading-snug group-hover:text-[var(--s-accent)]">{a.name}</h2>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--s-body)]">{a.travel} · {a.route}</p>
+              <p className="mt-2 flex-1 leading-relaxed text-[var(--s-body)]">{a.travel} · {a.route}</p>
               <span className="mt-5 text-sm font-semibold text-[var(--s-ink)]">Courses and batch times for {a.name} →</span>
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="s-grid--dark text-white">
+      <section className="s-band text-white">
         <div className="s-container flex flex-col items-start gap-6 py-14 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-3xl text-white">Not on the list?</h2>

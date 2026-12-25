@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CourseCard } from "@/components/site/CourseCard";
 import { Faq } from "@/components/site/Faq";
-import { PhotoMarquee } from "@/components/site/PhotoMarquee";
+import { PhotoStrip } from "@/components/site/PhotoStrip";
 import { JsonLd } from "@/components/JsonLd";
 import { getCourseBySlug, getCourses } from "@/lib/content";
 import { COURSE_CONTENT, COURSE_CONTENT_UPDATED } from "@/lib/course-content";
 import { formatDate, guidesForCourse } from "@/lib/guides";
+import { PHOTO, TRACK_PHOTO, VIDEO } from "@/lib/maps-photos";
 import { OG_IMAGE, breadcrumbSchema, courseSchema, faqSchema, webPageSchema } from "@/lib/seo";
 import { LANGUAGES, LOCALITY, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/site";
 
@@ -42,6 +44,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   const all = await getCourses();
   const related = all.filter((o) => o.id !== course.id && (o.content.track === c.track || o.name === c.idealNext)).slice(0, 3);
   const next = c.idealNext ? all.find((o) => o.name === c.idealNext) : undefined;
+  const photo = TRACK_PHOTO[c.track];
   const short = c.shortName ?? c.displayName;
   const faq = c.faq ?? [];
   const guides = guidesForCourse(course.name);
@@ -72,9 +75,9 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       {faq.length > 0 && <JsonLd data={faqSchema(faq)} />}
       <JsonLd data={webPageSchema({ path: `/courses/${slug}`, name: title, description: c.definition ?? c.summary, dateModified: COURSE_CONTENT_UPDATED, type: "ItemPage" })} />
 
-      <section className="s-grid--dark text-white">
+      <section className="s-band text-white">
         <div className="s-container py-14 sm:py-20">
-          <nav aria-label="Breadcrumb" className="s-mono text-xs text-white/60">
+          <nav aria-label="Breadcrumb" className="text-sm text-white/60">
             <Link href="/" className="hover:text-white">Home</Link> / <Link href="/courses" className="hover:text-white">Courses</Link> / <span className="text-white/80">{c.displayName}</span>
           </nav>
           <div className="mt-6 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
@@ -82,7 +85,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               <p className="s-eyebrow s-eyebrow--light">{c.track} · {c.level}</p>
               <h1 className="mt-3 text-4xl leading-tight text-white sm:text-5xl">{c.displayName}</h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">{c.summary}</p>
-              <p className="s-mono mt-4 text-xs text-white/60">
+              <p className="mt-4 text-sm text-white/60">
                 Course information updated <time dateTime={COURSE_CONTENT_UPDATED}>{formatDate(COURSE_CONTENT_UPDATED)}</time>
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -96,7 +99,9 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             </div>
 
             {/* Course facts card */}
-            <div className="s-card s-card--lift h-fit p-6 text-[var(--s-ink)] sm:p-7">
+            <div className="h-fit overflow-hidden rounded-lg bg-white text-[var(--s-ink)]">
+              <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} priority sizes="(max-width: 1024px) 100vw, 28rem" className="aspect-[16/9] w-full object-cover" />
+              <div className="p-6 sm:p-7">
               <p className="s-eyebrow">At a glance</p>
               <dl className="mt-4 space-y-4">
                 <div className="flex items-baseline justify-between gap-4 border-b border-dashed border-[var(--s-line-2)] pb-3">
@@ -112,10 +117,11 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                   <dd className="text-right font-semibold">Full or monthly plan</dd>
                 </div>
               </dl>
-              <p className="mt-5 text-xs leading-relaxed text-[var(--s-muted)]">
+              <p className="mt-5 leading-relaxed text-[var(--s-muted)]">
                 Printed receipt for every payment. For the current fee, batch and start date, ask at the desk or call{" "}
                 <a href={`tel:${PHONE_TEL}`} className="font-semibold text-[var(--s-ink)]">{PHONE_DISPLAY}</a>.
               </p>
+              </div>
             </div>
           </div>
         </div>
@@ -129,15 +135,15 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             <p className="mt-4 max-w-3xl text-lg leading-relaxed text-[var(--s-ink)]">{c.definition}</p>
             <dl className="mt-6 grid max-w-3xl gap-4 text-sm sm:grid-cols-3">
               <div>
-                <dt className="text-xs uppercase tracking-wide text-[var(--s-muted)]">Where</dt>
+                <dt className="text-sm text-[var(--s-muted)]">Where</dt>
                 <dd className="mt-0.5 font-semibold text-[var(--s-ink)]">In person at CODE, {LOCALITY}</dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wide text-[var(--s-muted)]">Taught in</dt>
+                <dt className="text-sm text-[var(--s-muted)]">Taught in</dt>
                 <dd className="mt-0.5 font-semibold text-[var(--s-ink)]">{LANGUAGES.join(", ")}</dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-wide text-[var(--s-muted)]">Fee</dt>
+                <dt className="text-sm text-[var(--s-muted)]">Fee</dt>
                 <dd className="mt-0.5 font-semibold text-[var(--s-ink)]">Full or monthly plan, quoted at the desk</dd>
               </div>
             </dl>
@@ -156,7 +162,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 <div lang="bn">
                   <h2 className="text-xl">সংক্ষেপে বাংলায়</h2>
                   <p className="mt-2 leading-relaxed text-[var(--s-ink)]">{c.summaryBn}</p>
-                  <p className="mt-2 text-sm text-[var(--s-body)]">
+                  <p className="mt-2 text-[var(--s-body)]">
                     মেয়াদ: <strong className="text-[var(--s-ink)]">{course.duration ?? "ডেস্কে জানুন"}</strong> · ফি: ডেস্কে বা WhatsApp-এ জানুন · ক্লাস বাংলা, হিন্দি বা ইংরেজিতে
                   </p>
                 </div>
@@ -165,7 +171,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 <div lang="hi">
                   <h2 className="text-xl">संक्षेप में हिंदी में</h2>
                   <p className="mt-2 leading-relaxed text-[var(--s-ink)]">{c.summaryHi}</p>
-                  <p className="mt-2 text-sm text-[var(--s-body)]">
+                  <p className="mt-2 text-[var(--s-body)]">
                     अवधि: <strong className="text-[var(--s-ink)]">{course.duration ?? "डेस्क पर पूछें"}</strong> · फीस: डेस्क पर या WhatsApp पर पूछें · क्लास बांग्ला, हिंदी या अंग्रेज़ी में
                   </p>
                 </div>
@@ -210,12 +216,12 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               <ol className="mt-4 space-y-3">
                 {c.modules.map((m, i) => (
                   <li key={m} className="flex gap-4 border-b border-dashed border-[var(--s-line-2)] pb-3 last:border-0 last:pb-0">
-                    <span className="s-mono w-6 shrink-0 text-xs text-[var(--s-accent)]">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="w-6 shrink-0 text-sm text-[var(--s-accent)]">{String(i + 1).padStart(2, "0")}</span>
                     <span className="text-sm text-[var(--s-ink)]">{m}</span>
                   </li>
                 ))}
               </ol>
-              <p className="mt-5 text-xs text-[var(--s-muted)]">Topics are indicative and are updated as tools change. Ask for the detailed syllabus at the centre.</p>
+              <p className="mt-5 text-sm text-[var(--s-muted)]">Topics are indicative and are updated as tools change. Ask for the detailed syllabus at the centre.</p>
             </div>
           )}
         </div>
@@ -225,8 +231,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         <section className="bg-[var(--s-paper-2)]">
           <div className="s-container grid gap-10 py-14 sm:py-20 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
-              <p className="s-eyebrow">FAQ</p>
-              <h2 className="mt-3 text-3xl sm:text-4xl">Questions about {short}</h2>
+              <h2 className="text-3xl sm:text-4xl">Questions about {short}</h2>
               <p className="mt-3 text-[var(--s-body)]">
                 Anything else? Ask on WhatsApp or call {PHONE_DISPLAY} — a trainer answers, not a bot.
               </p>
@@ -249,8 +254,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           <div className="s-container py-14 sm:py-20">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="s-eyebrow">Helpful guides</p>
-                <h2 className="mt-3 text-2xl">Read before you decide on {short}</h2>
+                <h2 className="text-2xl">Read before you decide on {short}</h2>
               </div>
               <Link href="/guides" className="s-btn s-btn--outline s-btn--sm">
                 All guides
@@ -259,9 +263,9 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             <ul className="mt-6 grid gap-4 md:grid-cols-2">
               {guides.map((g) => (
                 <li key={g.slug}>
-                  <Link href={`/guides/${g.slug}`} className="s-card block h-full p-5 transition-all hover:-translate-y-0.5 hover:shadow-[var(--s-shadow)]">
+                  <Link href={`/guides/${g.slug}`} className="s-card block h-full p-5 transition-colors hover:border-[var(--s-ink)]">
                     <span className="font-semibold text-[var(--s-ink)]">{g.title}</span>
-                    <span className="mt-1 block text-sm text-[var(--s-body)]">{g.description}</span>
+                    <span className="mt-1 block text-[var(--s-body)]">{g.description}</span>
                   </Link>
                 </li>
               ))}
@@ -270,7 +274,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         </section>
       )}
 
-      <PhotoMarquee eyebrow="Your batch" title="You learn with a small batch, and a trainer who knows your name." start={3} />
+      <PhotoStrip title="You learn with a small batch, and a trainer who knows your name." photos={[PHOTO.frontSteps, PHOTO.cakeCutting, VIDEO.typing, PHOTO.celebration]} />
 
       {(next || related.length > 0) && (
         <section className="bg-white">
@@ -291,7 +295,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 <h2 className="text-2xl">Related courses</h2>
                 <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {related.map((r) => (
-                    <CourseCard key={r.id} course={r} index={all.indexOf(r)} />
+                    <CourseCard key={r.id} course={r} />
                   ))}
                 </div>
               </>

@@ -27,19 +27,19 @@ const LINKS = [
 export function SiteFooter() {
   const google = getGoogleReviews();
   return (
-    <footer className="s-grid--dark mt-auto text-white/80">
+    <footer className="s-band mt-auto text-white/80">
       <div className="s-container grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
-          <div className="inline-block rounded-xl bg-white px-4 py-3">
+          <div className="inline-block rounded-lg bg-white px-4 py-3">
             <Logo className="h-9 w-auto" />
           </div>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed">{ONE_LINER}</p>
+          <p className="mt-5 max-w-sm text-base leading-relaxed">{ONE_LINER}</p>
           <GoogleBadge size="sm" tone="dark" rating={google.rating} count={google.count} href={google.mapsUrl} className="mt-5" />
         </div>
 
         <div>
           <p className="s-eyebrow s-eyebrow--light">Explore</p>
-          <ul className="mt-4 space-y-2.5 text-sm">
+          <ul className="mt-4 space-y-2.5 text-base">
             {LINKS.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="hover:text-white">
@@ -52,18 +52,18 @@ export function SiteFooter() {
 
         <div>
           <p className="s-eyebrow s-eyebrow--light">Visit</p>
-          <address className="mt-4 not-italic text-sm leading-relaxed">
+          <address className="mt-4 not-italic text-base leading-relaxed">
             {ADDRESS_LINES.map((line) => (
               <span key={line} className="block">
                 {line}
               </span>
             ))}
           </address>
-          <p className="mt-3 text-sm">
+          <p className="mt-3 text-base">
             {HOURS}
             <span className="block text-white/60">{HOURS_CLOSED}</span>
           </p>
-          <ul className="mt-3 space-y-1.5 text-sm">
+          <ul className="mt-3 space-y-1.5 text-base">
             <li>
               <a href={`tel:${PHONE_TEL}`} className="hover:text-white">
                 {PHONE_DISPLAY}
@@ -84,7 +84,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="s-container flex flex-col gap-2 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="s-container flex flex-col gap-2 py-5 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} CODE — Computer &amp; Digital Excellence, Bagdogra. All rights reserved.</p>
           <p>
             Design by:{" "}

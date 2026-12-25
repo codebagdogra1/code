@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/site/ContactForm";
-import { PhotoCollage } from "@/components/site/PhotoCollage";
+import { PhotoSplit } from "@/components/site/PhotoSplit";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { JsonLd } from "@/components/JsonLd";
 import { getCourses } from "@/lib/content";
+import { PHOTO } from "@/lib/maps-photos";
 import { OG_IMAGE, breadcrumbSchema, organizationId, siteUrl } from "@/lib/seo";
 import {
   ADDRESS_LINES,
@@ -38,17 +39,12 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ContactPage", url: `${siteUrl()}/contact`, mainEntity: { "@id": organizationId() } }} />
 
-      <section className="s-grid s-grid-fade overflow-hidden">
-        <div className="s-container grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <SectionHeading as="h1" eyebrow="Contact" title="Talk to us" lead="Ask about a course, fees, batch timings or directions. WhatsApp is fastest; the form reaches the same desk." />
-          </div>
-          <PhotoCollage variant="fan" start={0} className="mt-2 lg:mt-0" />
-        </div>
-      </section>
+      <PhotoSplit photo={PHOTO.frontDesk} priority position="50% 45%">
+        <SectionHeading as="h1" title="Talk to us" lead="Ask about a course, fees, batch timings or directions. WhatsApp is fastest; the form reaches the same desk." />
+      </PhotoSplit>
 
       <section>
-        <div className="s-container grid gap-10 pb-16 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="s-container grid gap-10 py-16 lg:grid-cols-[1.1fr_0.9fr]">
           <ContactForm courses={names} defaultCourse={course && names.includes(course) ? course : undefined} />
 
           <div className="space-y-5">
@@ -56,19 +52,19 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               <p className="s-eyebrow">Reach us</p>
               <ul className="mt-4 space-y-3 text-[var(--s-ink)]">
                 <li>
-                  <span className="block text-xs uppercase tracking-wide text-[var(--s-muted)]">Phone</span>
+                  <span className="block text-sm text-[var(--s-muted)]">Phone</span>
                   <a href={`tel:${PHONE_TEL}`} className="text-lg font-semibold">{PHONE_DISPLAY}</a>
                 </li>
                 <li>
-                  <span className="block text-xs uppercase tracking-wide text-[var(--s-muted)]">WhatsApp</span>
+                  <span className="block text-sm text-[var(--s-muted)]">WhatsApp</span>
                   <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="font-semibold">Message us on WhatsApp</a>
                 </li>
                 <li>
-                  <span className="block text-xs uppercase tracking-wide text-[var(--s-muted)]">Email</span>
+                  <span className="block text-sm text-[var(--s-muted)]">Email</span>
                   <a href={`mailto:${EMAIL}`} className="font-semibold">{EMAIL}</a>
                 </li>
                 <li>
-                  <span className="block text-xs uppercase tracking-wide text-[var(--s-muted)]">Hours</span>
+                  <span className="block text-sm text-[var(--s-muted)]">Hours</span>
                   <span className="font-semibold">{HOURS}</span>
                   <span className="block text-sm text-[var(--s-muted)]">{HOURS_CLOSED}</span>
                 </li>
@@ -106,10 +102,10 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                   </div>
                 ))}
               </dl>
-              <p className="mt-4 text-sm text-[var(--s-body)]">
+              <p className="mt-4 text-[var(--s-body)]">
                 Students reach us from {AREAS_SERVED.slice(0, -1).join(", ")} and {AREAS_SERVED[AREAS_SERVED.length - 1]} by bus, auto or bike. Look for K1 Fitness Gym on Lokenath Nagar Road; the centre is beside it.
               </p>
-              <p className="mt-3 text-sm text-[var(--s-body)]">
+              <p className="mt-3 text-[var(--s-body)]">
                 Coming from Shibmandir, Medical, Matigara, Siliguri or Naxalbari?{" "}
                 <Link href="/areas" className="font-semibold text-[var(--s-ink)] underline decoration-[var(--s-accent)] decoration-2 underline-offset-4">
                   Route, travel time and batch advice for your area

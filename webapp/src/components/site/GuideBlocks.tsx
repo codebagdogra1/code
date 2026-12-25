@@ -79,7 +79,7 @@ export function GuideBlocks({ blocks }: { blocks: Block[] }) {
               <ol key={i} className="max-w-3xl space-y-3">
                 {b.items.map((item, j) => (
                   <li key={j} className="flex gap-4 leading-relaxed">
-                    <span className="s-mono mt-1 w-6 shrink-0 text-xs text-[var(--s-accent)]">{String(j + 1).padStart(2, "0")}</span>
+                    <span className="mt-1 w-6 shrink-0 text-sm text-[var(--s-accent)]">{String(j + 1).padStart(2, "0")}</span>
                     <span>
                       <RichText text={item} />
                     </span>
@@ -91,9 +91,9 @@ export function GuideBlocks({ blocks }: { blocks: Block[] }) {
             return (
               <div key={i} className="s-card overflow-x-auto">
                 <table className="w-full min-w-[36rem] text-sm">
-                  {b.caption && <caption className="px-5 pt-4 text-left text-xs uppercase tracking-wide text-[var(--s-muted)]">{b.caption}</caption>}
+                  {b.caption && <caption className="px-5 pt-4 text-left text-sm text-[var(--s-muted)]">{b.caption}</caption>}
                   <thead>
-                    <tr className="border-b border-[var(--s-line)] text-left text-xs uppercase tracking-wide text-[var(--s-muted)]">
+                    <tr className="border-b border-[var(--s-line)] text-left text-sm text-[var(--s-muted)]">
                       {b.head.map((h, j) => (
                         <th key={j} scope="col" className="px-5 py-3 font-semibold">
                           {h}
