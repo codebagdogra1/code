@@ -38,6 +38,8 @@ function blockToMarkdown(b: Block): string[] {
         "",
       ];
     }
+    case "answers":
+      return [`## ${b.title}`, "", ...b.items.flatMap((f) => [`### ${f.q}`, "", absolutiseLinks(f.a), ""])];
     case "faq":
       return ["## Frequently asked questions", "", ...b.items.flatMap((f) => [`### ${f.q}`, "", f.a, ""])];
   }

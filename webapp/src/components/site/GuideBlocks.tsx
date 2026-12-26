@@ -127,6 +127,24 @@ export function GuideBlocks({ blocks }: { blocks: Block[] }) {
                 <RichText text={b.text} />
               </p>
             );
+          case "answers":
+            return (
+              <section key={i} lang={b.lang}>
+                <h2 id={slug(b.title)} className="scroll-mt-28 text-2xl text-[var(--s-ink)] sm:text-3xl">
+                  {b.title}
+                </h2>
+                <div className="mt-5 max-w-3xl space-y-5">
+                  {b.items.map((item) => (
+                    <div key={item.q}>
+                      <h3 className="text-lg text-[var(--s-ink)]">{item.q}</h3>
+                      <p className="mt-1.5 text-base leading-relaxed sm:text-lg">
+                        <RichText text={item.a} />
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            );
           case "faq":
             return (
               <div key={i} className="pt-4">

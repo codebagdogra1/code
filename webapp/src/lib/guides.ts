@@ -19,7 +19,9 @@ export type Block =
   | { type: "ol"; items: string[] }
   | { type: "table"; caption?: string; head: string[]; rows: string[][] }
   | { type: "callout"; text: string }
-  | { type: "faq"; items: FaqItem[] };
+  | { type: "faq"; items: FaqItem[] }
+  /** Short answers in another language or script. `lang` is a BCP 47 tag, e.g. "hi-Latn" for Hindi typed in English letters. */
+  | { type: "answers"; lang: string; title: string; items: FaqItem[] };
 
 export type GuideContext = {
   /** Duration of a catalogue course by its catalogue name, e.g. "6 months". */
@@ -494,11 +496,40 @@ export const GUIDES: Guide[] = [
     description:
       "DCA stands for Diploma in Computer Application. What the six-month diploma covers module by module, who can join, what the certificate is, which jobs ask for it, and how DCA compares with CCA, ADCA, CCC and BCA — from the trainers at CODE, Bagdogra.",
     tldr: ({ d }) =>
-      `DCA is the Diploma in Computer Application: a ${d("DCA")} diploma in advanced MS Office (Word, Excel, PowerPoint, Access basics), computerised accounting fundamentals, internet, email and cloud tools, an introduction to programming logic, basic graphics and a project. Anyone who has passed Class 10 can join; no earlier computer course is required. It is the qualification most often listed for office assistant, data-entry, computer-operator and back-office roles. At CODE in Bagdogra it is taught in person at a computer with a monthly fee plan and a CODE certificate on completion.`,
+      `DCA is the Diploma in Computer Application: a diploma that takes ${d("DCA")} and covers advanced MS Office (Word, Excel, PowerPoint, Access basics), computerised accounting fundamentals, internet, email and cloud tools, an introduction to programming logic, basic graphics and a project. Anyone who has passed Class 10 can join; no earlier computer course is required. It is the qualification most often listed for office assistant, data-entry, computer-operator and back-office roles. At CODE in Bagdogra it is taught in person at a computer with a monthly fee plan and a CODE certificate on completion.`,
     published: "2026-10-14",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     courses: ["DCA", "CCA", "ADCA"],
     body: ({ d, c }) => [
+      // The questions Search Console shows most for this page, answered the way
+      // people type them (Hindi in English letters).
+      {
+        type: "answers",
+        lang: "hi-Latn",
+        title: "DCA course ke baare mein: seedhe jawab",
+        items: [
+          {
+            q: "DCA computer course kitne month ka hota hai?",
+            a: `CODE, Bagdogra mein DCA **${d("DCA")}** ka course hai. Isme project aur final assessment bhi shamil hai.`,
+          },
+          {
+            q: "DCA mein kitne subject hote hain?",
+            a: "CODE ke DCA mein **6 hisse** hain: Advanced MS Office, computerised accounting, internet aur email, programming logic, basic graphics, aur project work.",
+          },
+          {
+            q: "DCA mein kya kya sikhaya jata hai?",
+            a: "Word mein letter aur mail merge, Excel mein formula aur chart, PowerPoint, voucher aur invoice banana, email aur online form bharna, programming ki shuruaati samajh, aur photo editing ki basic jaankari.",
+          },
+          {
+            q: "DCA kaun kar sakta hai?",
+            a: `Class 10 pass ya usse upar koi bhi. Pehle se computer course karna zaroori nahi hai. Agar aapne computer kabhi nahi chalaya, to pehle ${c("CCA", "CCA")} karna aasan rahega.`,
+          },
+          {
+            q: "Bagdogra ya Siliguri mein DCA kahan karein?",
+            a: `CODE, Lokenath Nagar Road, Bagdogra mein. Class centre par computer ke saath hoti hai, aur Bengali, Hindi ya English mein samjhayi jati hai. ${c("DCA", "DCA course ki jaankari dekhein")} ya [centre ka pata aur phone number](/contact) lein.`,
+          },
+        ],
+      },
       { type: "h2", text: "What is the full form of DCA?" },
       {
         type: "p",
@@ -600,9 +631,9 @@ export const GUIDES: Guide[] = [
     description:
       "ADCA stands for Advanced Diploma in Computer Application. The twelve-month syllabus module by module — office automation, accounting, C/Python, databases and SQL, HTML/CSS, graphics, OS, networking and hardware — who should join, and what comes after.",
     tldr: ({ d }) =>
-      `ADCA is the Advanced Diploma in Computer Application: a ${d("ADCA")} programme that includes everything in DCA — advanced MS Office and computerised accounting — and adds programming fundamentals in C or Python, database management and SQL basics, HTML and CSS web pages, graphic design and multimedia basics, and operating-system, networking and hardware fundamentals, finishing with a final project and viva. You can join directly after Class 10 or 12; DCA is not required first. It is the right choice if you want one programme that gives a technical foundation or plan to continue into web design.`,
+      `ADCA is the Advanced Diploma in Computer Application: a programme that takes ${d("ADCA")}, includes everything in DCA — advanced MS Office and computerised accounting — and adds programming fundamentals in C or Python, database management and SQL basics, HTML and CSS web pages, graphic design and multimedia basics, and operating-system, networking and hardware fundamentals, finishing with a final project and viva. You can join directly after Class 10 or 12; DCA is not required first. It is the right choice if you want one programme that gives a technical foundation or plan to continue into web design.`,
     published: "2026-10-14",
-    updated: "2026-10-14",
+    updated: "2026-12-26",
     courses: ["ADCA", "DCA", "Web Design Basic"],
     body: ({ d, c }) => [
       { type: "h2", text: "What is the full form of ADCA?" },
