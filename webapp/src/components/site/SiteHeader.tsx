@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "@/lib/site";
 
 const NAV = [
@@ -71,7 +72,7 @@ export function SiteHeader() {
               rel="noopener noreferrer"
               className="s-btn s-btn--accent s-btn--sm hidden sm:inline-flex"
             >
-              Enquire on WhatsApp
+              <WhatsAppIcon size={18} /> Enquire on WhatsApp
             </a>
             <button
               type="button"

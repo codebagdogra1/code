@@ -36,7 +36,9 @@ export function ContactForm({ courses, defaultCourse }: { courses: string[]; def
   }
 
   return (
-    <form onSubmit={handleSubmit} className="s-card s-card--lift h-fit p-6 sm:p-8">
+    <form onSubmit={handleSubmit} className="s-card s-card--lift p-6 sm:p-8">
+      <h2 className="text-2xl sm:text-3xl">Send an enquiry</h2>
+      <p className="mb-6 mt-2 leading-relaxed">Tell us who the course is for and what they want to learn. We will suggest a course, a batch time and the fee.</p>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="s-label">

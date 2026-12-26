@@ -1,8 +1,12 @@
+import type { Viewport } from "next";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { WhatsAppFab } from "@/components/site/WhatsAppFab";
 import { MetaPixel } from "@/components/site/MetaPixel";
 import { Analytics } from "@/components/site/Analytics";
+
+// Phones tint the browser bar with the brand navy.
+export const viewport: Viewport = { themeColor: "#0b1437" };
 
 // Every public page: the `.site` world, shared header/footer, WhatsApp button,
 // and the Meta Pixel (public pages only).

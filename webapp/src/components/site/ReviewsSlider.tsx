@@ -6,8 +6,6 @@ import { GoogleG, Stars } from "@/components/site/GoogleBadge";
 
 const AUTOPLAY_MS = 5000;
 const CLAMP_CHARS = 220;
-const GAP = 16;
-const CONTAINER_MAX = 1520; // matches --s-gutter in globals.css (95rem)
 const SWIPE_PX = 40;
 const MAX_DOTS = 8;
 // Cards rendered either side of the focused one; the rest are empty spacers.
@@ -32,7 +30,6 @@ export function ReviewsSlider({ reviews }: { reviews: GoogleReview[] }) {
   const home = reps * count;
 
   const wrapRef = useRef<HTMLDivElement>(null);
-  const [layout, setLayout] = useState({ cardW: 360, viewW: 0 });
   const [index, setIndex] = useState(home);
   const [anim, setAnim] = useState(true);
   const [paused, setPaused] = useState(false);
@@ -42,26 +39,6 @@ export function ReviewsSlider({ reviews }: { reviews: GoogleReview[] }) {
   const [dragX, setDragX] = useState(0);
 
   const total = (2 * reps + 1) * count;
-  const step = layout.cardW + GAP;
-
-  // Measure the viewport and size the cards: one wide card on phones, and on
-  // larger screens the width that lets three cards sit inside the page
-  // container, so the focused card is flanked by two full neighbours.
-  useLayoutEffect(() => {
-    const el = wrapRef.current;
-    if (!el) return;
-    const measure = () => {
-      const w = el.clientWidth;
-      const pad = w >= 1024 ? w * 0.05 : w >= 640 ? 24 : 16;
-      const inner = Math.min(w - pad * 2, CONTAINER_MAX);
-      const cardW = w < 640 ? Math.round(inner * 0.86) : w < 1024 ? Math.floor((inner - GAP) / 1.8) : Math.floor((inner - GAP * 2) / 3);
-      setLayout({ cardW, viewW: w });
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -151,8 +128,10 @@ export function ReviewsSlider({ reviews }: { reviews: GoogleReview[] }) {
 
   if (count === 0) return null;
 
-  // Place the focused card in the middle of the viewport.
-  const x = Math.round(layout.viewW / 2 - layout.cardW / 2) - index * step + dragX;
+  // Put the focused card in the middle. Card width and gap come from .s-reviews
+  // in globals.css, so the server-rendered page is already centred and nothing
+  // has to be measured before the slider looks right.
+  const x = `calc(50cqw - var(--card) / 2 - ${index} * (var(--card) + var(--gap)) + ${dragX}px)`;
   const transition = anim && !reduced && dragX === 0 ? "transform 560ms cubic-bezier(0.22, 1, 0.36, 1)" : "none";
   const active = ((index % count) + count) % count;
   const showDots = count <= MAX_DOTS;
@@ -160,7 +139,7 @@ export function ReviewsSlider({ reviews }: { reviews: GoogleReview[] }) {
   return (
     <div
       ref={wrapRef}
-      className="relative w-full"
+      className="s-reviews relative w-full"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => {
         if (!drag.current.active) setPaused(false);
@@ -169,7 +148,7 @@ export function ReviewsSlider({ reviews }: { reviews: GoogleReview[] }) {
       onBlurCapture={() => setPaused(false)}
     >
       <div
-        className="overflow-hidden py-3 select-none"
+        className="s-reviews__view overflow-hidden py-3 select-none"
         role="region"
         aria-roledescription="carousel"
         aria-label="Google reviews"
@@ -184,7 +163,7 @@ export function ReviewsSlider({ reviews }: { reviews: GoogleReview[] }) {
       >
         <div
           className="flex items-stretch will-change-transform"
-          style={{ gap: GAP, transform: `translate3d(${x}px, 0, 0)`, transition }}
+          style={{ gap: "var(--gap)", transform: `translate3d(${x}, 0, 0)`, transition }}
           onTransitionEnd={(e) => {
             if (e.target === e.currentTarget && e.propertyName === "transform") recentre();
           }}
@@ -192,14 +171,14 @@ export function ReviewsSlider({ reviews }: { reviews: GoogleReview[] }) {
           {Array.from({ length: total }, (_, i) => {
             const distance = Math.abs(i - index);
             if (distance > RENDER_WINDOW) {
-              return <div key={`spacer-${i}`} style={{ width: layout.cardW }} className="shrink-0" aria-hidden />;
+              return <div key={`spacer-${i}`} style={{ width: "var(--card)" }} className="shrink-0" aria-hidden />;
             }
             const r = reviews[i % count];
             const isActive = i === index;
             return (
               <div
                 key={`${r.id}-${i}`}
-                style={{ width: layout.cardW }}
+                style={{ width: "var(--card)" }}
                 className="shrink-0 cursor-pointer"
                 aria-hidden={!isActive}
                 onClick={() => {
