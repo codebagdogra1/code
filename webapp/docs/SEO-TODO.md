@@ -49,6 +49,14 @@ Legend: `[x]` shipped · `[ ]` open · **Eng** = code · **Owner** = needs the b
 - **Listing gaps:** 43 reviews, unchanged since 14 Oct; last owner post 12 Sep; category shows *Software Training Institute*
 - [ ] **Owner:** request indexing for `/` and `/contact` in Search Console after this deploy; ask for reviews every week; post weekly; confirm the listing's attributes (hearing loop, wheelchair seating, online classes) are true
 
+### 26 Dec — seventh pass (Search Console data)
+- Plan and evidence: [codebagdogra-gsc-implementation-brief-2026-12-26.md](./codebagdogra-gsc-implementation-brief-2026-12-26.md)
+- [x] Footer "Areas we serve" row: five area pages were still "Discovered - currently not indexed" after ten weeks. Home page body and header stay free of area links
+- [x] DCA guide opens with five short answers in Hindi typed in English letters, matching its top searches
+- [x] Relative review dates ("3 weeks ago") no longer shown; they go stale in a static snapshot
+- [ ] **Owner:** have a Hindi speaker read the five Hinglish DCA answers
+- [ ] **Owner:** decide whether to publish fees. Google's AI Mode quotes "₹999 – ₹4,499" for DCA from social posts
+
 ### Shipped 25 Dec — fifth pass (competitor gaps, search snippets, schema repair)
 - [x] **Six skill guides** (`src/lib/guides-skills.ts`): Tally and accounting · coding (Python, C, JavaScript) · graphic design · Excel for office jobs · what a digital marketing course teaches · ChatGPT prompts. Each says plainly where CODE has no separate course. 16 guides total; glossary 38 terms
 - [x] **Course pages deepened** (`src/lib/course-depth.ts`): what you do in each part, "Take it if / Pick something else if", 2–3 more questions each. **Owner: check the "what you do" lines against what is really taught**
