@@ -25,7 +25,7 @@ import {
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Contact & Directions",
+  title: { absolute: "Contact CODE Computer Centre, Bagdogra: Map & Phone" },
   description: "Call or WhatsApp CODE on +91 96358 09537. Lokenath Nagar Road, near K1 Fitness Gym, Bagdogra, Siliguri. Open Mon–Sat, 11 AM–9 PM. Map and directions.",
   alternates: { canonical: "/contact" },
   openGraph: { ...OG_IMAGE, url: "/contact", title: "Contact CODE Bagdogra" },
@@ -41,7 +41,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       <JsonLd data={{ ...webPageSchema({ path: "/contact", name: "Contact CODE, Bagdogra", description: "Phone, WhatsApp, email, address, hours and directions.", dateModified: SITE_CONTENT_UPDATED, type: "ContactPage", image: PHOTO.frontDesk.src }), mainEntity: orgRef() }} />
 
       <PhotoSplit photo={PHOTO.frontDesk} priority position="50% 45%">
-        <SectionHeading as="h1" title="Talk to us" lead="Ask about a course, fees, batch timings or directions. WhatsApp is fastest; the form reaches the same desk." />
+        <SectionHeading as="h1" title="Contact CODE computer centre, Bagdogra" lead="Ask about a course, fees, batch timings or directions. WhatsApp is fastest; the form reaches the same desk." />
       </PhotoSplit>
 
       <section>

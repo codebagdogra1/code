@@ -86,7 +86,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             <div>
               <p className="s-eyebrow s-eyebrow--light">{c.track} · {c.level}</p>
               <h1 className="mt-3 text-4xl leading-tight text-white sm:text-5xl">
-                {c.displayName}
+                {c.displayName}{" "}
                 <span className="mt-2 block text-xl font-semibold text-white/80 sm:text-2xl">Course in Bagdogra, Siliguri</span>
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">{c.summary}</p>
