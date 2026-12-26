@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { GoogleBadge } from "@/components/site/GoogleBadge";
+import { AREAS } from "@/lib/areas";
 import { getCourses } from "@/lib/content";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import {
@@ -23,6 +24,12 @@ const LINKS = [
   { href: "/about", label: "About the centre" },
   { href: "/contact", label: "Contact & directions" },
 ];
+
+// Area pages stay off the home page body and the header (owner decision). The
+// footer row is the agreed fallback: on 21 Dec 2026 Search Console listed five
+// of these as "Discovered - currently not indexed", never crawled.
+const AREA_SLUGS = ["siliguri", "matigara", "shibmandir", "medical", "gossaipur", "kestopur", "naxalbari"];
+const FOOTER_AREAS = AREA_SLUGS.flatMap((slug) => AREAS.find((a) => a.slug === slug) ?? []);
 
 export async function SiteFooter() {
   const courses = await getCourses();
@@ -101,6 +108,26 @@ export async function SiteFooter() {
           </ul>
         </div>
       </div>
+
+      <nav aria-label="Areas we serve" className="border-t border-white/10">
+        <div className="s-container flex flex-col gap-3 py-6 text-base sm:flex-row sm:items-baseline sm:gap-6">
+          <p className="s-eyebrow s-eyebrow--light shrink-0">Areas we serve</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2.5">
+            {FOOTER_AREAS.map((a) => (
+              <li key={a.slug}>
+                <Link href={`/areas/${a.slug}`} className="hover:text-white">
+                  {a.name}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/areas" className="hover:text-white">
+                All areas
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </nav>
 
       <div className="border-t border-white/10">
         <div className="s-container flex flex-col gap-2 py-5 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
