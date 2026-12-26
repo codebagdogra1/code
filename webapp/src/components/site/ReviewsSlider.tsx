@@ -327,7 +327,7 @@ function ReviewCard({ review, index, total, focused, reduced }: { review: Google
           ) : (
             <span className="block truncate text-sm font-semibold text-[var(--s-ink)]">{review.author}</span>
           )}
-          <span className="block text-sm text-[var(--s-muted)]">{review.when ? `${review.when} · ` : ""}Google review</span>
+          <span className="block text-sm text-[var(--s-muted)]">Google review</span>
         </span>
       </figcaption>
     </figure>

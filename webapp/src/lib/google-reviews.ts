@@ -8,7 +8,8 @@ import { GOOGLE_MAPS_URL } from "@/lib/site";
 //
 // Every review in the snapshot is verbatim from Google. Rating-only reviews
 // (no text) are kept in the file and count towards the total, but are not
-// shown as cards.
+// shown as cards. Google's relative dates ("3 weeks ago") stay in the file but
+// are not shown: they were true only on the day of the snapshot.
 
 export type GoogleReview = {
   id: string;
@@ -16,8 +17,6 @@ export type GoogleReview = {
   authorUrl?: string;
   photo?: string;
   rating: number;
-  /** Relative time as Google showed it when captured, e.g. "3 months ago". */
-  when: string;
   text: string;
   /** Link to the review on Google (the listing when no per-review link exists). */
   url: string;
@@ -42,7 +41,6 @@ const reviews: GoogleReview[] = data.reviews
     authorUrl: r.authorUrl,
     photo: r.photo,
     rating: Math.max(1, Math.min(5, Math.round(r.rating))),
-    when: r.when,
     text: r.text,
     url: r.url ?? GOOGLE_MAPS_URL,
   }));
