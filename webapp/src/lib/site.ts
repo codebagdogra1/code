@@ -80,6 +80,12 @@ export const LANDMARKS = [
   { name: "Naxalbari", distance: "about 12 km" },
 ] as const;
 
+/** Google Maps route to the centre, from a named place or (without one) from where the visitor is. */
+export function directionsLink(from?: string): string {
+  const origin = from ? `&origin=${encodeURIComponent(`${from}, West Bengal`)}` : "";
+  return `https://www.google.com/maps/dir/?api=1${origin}&destination=${MAP_LAT},${MAP_LNG}`;
+}
+
 // Verified public profiles of this exact business, for Organization.sameAs.
 // Add a URL only after the listing is live and its name, address and phone
 // match the strings above byte for byte (see docs/SEO-TODO.md, Owner P1).

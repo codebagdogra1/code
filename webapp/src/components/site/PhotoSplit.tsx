@@ -24,7 +24,10 @@ export function PhotoSplit({
   const ground = { tint: "bg-[var(--s-paper-2)]", white: "bg-white", ink: "s-band text-white" }[tone];
   return (
     <section className={`${ground} lg:grid lg:grid-cols-2`}>
-      <div className={`s-split-text flex flex-col justify-center py-12 sm:py-16 lg:py-20 ${side === "left" ? "s-split-text--right lg:order-2" : ""}`}>{children}</div>
+      <div className={`s-split-text relative isolate flex flex-col overflow-hidden justify-center py-12 sm:py-16 lg:py-20 ${side === "left" ? "s-split-text--right lg:order-2" : ""}`}>
+        {tone === "ink" && <span aria-hidden className="s-ring -bottom-72 -right-60 w-[38rem] !opacity-[0.07]" />}
+        {children}
+      </div>
       <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[30rem]">
         <Image
           src={photo.src}
