@@ -42,6 +42,13 @@ Legend: `[x]` shipped · `[ ]` open · **Eng** = code · **Owner** = needs the b
 - [ ] **Owner:** confirm the local facts I could not verify from here — Buribalason ≈ 3 km on the Siliguri road (Bagdogra side of the bridge); Putimari ≈ 3 km (Gossaipur GP); — Kestopur is on the Matigara side of the Siliguri road; Bhujiapani ≈ 2 km (by Airport More); Gossaipur ≈ 3 km; Bihar More is "a few minutes" from Lokenath Nagar Road. Edit `distance`/`travel`/`route` in `src/lib/areas.ts` if wrong
 - [ ] **Owner:** in Google Business Profile → *Service areas*, add the same localities (Upper Bagdogra, Bihar More, Bhujiapani, Shibmandir, Matigara, Siliguri, Naxalbari) so GBP and the site agree
 
+### 26 Dec — sixth pass (map ranking check)
+- [x] Home H1 now says "Computer centre in Bagdogra", matching the title; the contact page title and H1 name the business and the place
+- [x] Facebook and Instagram added to `SAME_AS`; the exact Google listing name added to `alternateName`
+- **Measured 26 Dec** (Google India, location Bagdogra, signed-in desktop): "computer centre in bagdogra" = 4th in Places, 3rd website in the web results. "computer institute in bagdogra" = 2nd in Places. Google still showed the title from before 25 Dec
+- **Listing gaps:** 43 reviews, unchanged since 14 Oct; last owner post 12 Sep; category shows *Software Training Institute*
+- [ ] **Owner:** request indexing for `/` and `/contact` in Search Console after this deploy; ask for reviews every week; post weekly; confirm the listing's attributes (hearing loop, wheelchair seating, online classes) are true
+
 ### Shipped 25 Dec — fifth pass (competitor gaps, search snippets, schema repair)
 - [x] **Six skill guides** (`src/lib/guides-skills.ts`): Tally and accounting · coding (Python, C, JavaScript) · graphic design · Excel for office jobs · what a digital marketing course teaches · ChatGPT prompts. Each says plainly where CODE has no separate course. 16 guides total; glossary 38 terms
 - [x] **Course pages deepened** (`src/lib/course-depth.ts`): what you do in each part, "Take it if / Pick something else if", 2–3 more questions each. **Owner: check the "what you do" lines against what is really taught**

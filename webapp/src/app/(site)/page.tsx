@@ -115,7 +115,7 @@ export default async function HomePage() {
       <section className="relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-[var(--s-ink)] text-white md:min-h-[min(46rem,calc(100svh-4.5rem))] md:items-center">
         <HeroVideo />
         <div className="s-container relative pb-24 pt-10 sm:py-16">
-          <h1 className="max-w-2xl text-[2.6rem] leading-[1.04] text-white sm:text-6xl lg:text-7xl">Computer courses in Bagdogra, taught the practical way.</h1>
+          <h1 className="max-w-2xl text-[2.6rem] leading-[1.04] text-white sm:text-6xl lg:text-7xl">Computer centre in Bagdogra for practical courses.</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl sm:leading-relaxed">
             From your first click to job-ready skills in web design, ecommerce, digital marketing and AI. Small batches, hands-on classes and monthly fee
             plans.

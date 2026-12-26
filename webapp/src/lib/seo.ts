@@ -98,7 +98,7 @@ export function organizationSchema(courses: ReadonlyArray<{ name: string; slug: 
         "@type": ["EducationalOrganization", "LocalBusiness"],
         "@id": organizationId(),
         name: BUSINESS_NAME,
-        alternateName: [SHORT_NAME, "CODE Bagdogra", "Computer and Digital Excellence", "CODE Computer Centre Bagdogra", "কোড বাগডোগরা", "कोड बागडोगरा"],
+        alternateName: [SHORT_NAME, "CODE Bagdogra", "Computer and Digital Excellence", "Computer and Digital Excellence - CODE", "CODE Computer Centre Bagdogra", "কোড বাগডোগরা", "कोड बागडोगरा"],
         slogan: TAGLINE,
         url,
         logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png"), width: 2724, height: 993 },

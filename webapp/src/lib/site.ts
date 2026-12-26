@@ -83,8 +83,12 @@ export const LANDMARKS = [
 // Verified public profiles of this exact business, for Organization.sameAs.
 // Add a URL only after the listing is live and its name, address and phone
 // match the strings above byte for byte (see docs/SEO-TODO.md, Owner P1).
-export const SAME_AS: string[] = [GOOGLE_MAPS_URL];
+export const SAME_AS: string[] = [
+  GOOGLE_MAPS_URL,
+  "https://www.facebook.com/p/Computer-Digital-Excellence-CODE-61578063192533/",
+  "https://www.instagram.com/code.bagdogra/",
+];
 
 // Last significant edit to the static page copy (home, about, contact,
 // courses hub). Sent as sitemap lastmod — change it only when words change.
-export const SITE_CONTENT_UPDATED = "2026-12-25";
+export const SITE_CONTENT_UPDATED = "2026-12-26";
